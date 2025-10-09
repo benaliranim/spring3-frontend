@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "MesProduit": {
+    "Vetements": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -60,10 +60,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "MesProduit:build:production"
+              "buildTarget": "Vetements:build:production"
             },
             "development": {
-              "buildTarget": "MesProduit:build:development"
+              "buildTarget": "Vetements:build:development"
             }
           },
           "defaultConfiguration": "development"
