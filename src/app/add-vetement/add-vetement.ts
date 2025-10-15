@@ -1,23 +1,43 @@
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
-import { Vetement } from '../model/vetement.model';
-import { VetementService } from '../service/vetement';
+import { vetement } from '../model/vetement.model';
+import { vetementService } from '../service/vetement';
+import { Categorie } from '../model/categorie.model';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+
 @Component({
   selector: 'app-add-vetement',
-  imports: [FormsModule],
-  templateUrl: './add-vetement.html',
+  standalone: true,
+  imports: [CommonModule,FormsModule],
+  templateUrl: './add-vetement.html'
 })
-export class AddVetement implements OnInit {
-  newVetement = new Vetement();
-  msg! : String;
-  constructor(private VetementService : VetementService, private ActivatedRoute : ActivatedRoute , private route : Router){
+export class AddvetementComponent implements OnInit {
+
+  newvetement = new vetement();
+  message! : string;
+  categories! : Categorie[];
+  newIdCat! : number;
+  newCategorie! : Categorie;
+
+
+  constructor(private vetementService: vetementService,
+              private router :Router
+   ) {}
+
+
+
+  ngOnInit() {
+    this.categories = this.vetementService.listeCategories();
   }
-  ngOnInit(): void {
+
+
+  addvetement(){this.newCategorie = this.vetementService.consulterCategorie(this.newIdCat);
+    this.newvetement.categorie = this.newCategorie;
+    this.vetementService.ajoutervetement(this.newvetement);
+    this.router.navigate(['vetement']);
+
   }
-  addVetement():void{
-    this.VetementService.addVetement(this.newVetement);
-    this.msg="Vetement "+this.newVetement.nomVetement+" ajouté avec successé"
-    this.route.navigate(['vetement']);
-  }
+
+
 }

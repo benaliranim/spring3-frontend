@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { VetementService } from '../service/vetement';
+import { vetementService } from '../service/vetement';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Vetement } from '../model/vetement.model';
+import { vetement } from '../model/vetement.model';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
@@ -11,16 +11,16 @@ import { CommonModule } from '@angular/common';
   templateUrl: './update-vetement.html',
   styles: ``
 })
-export class UpdateVetement implements OnInit {
-  currentVetement! : Vetement;
-  constructor(private VetementService : VetementService ,private activatedRoute : ActivatedRoute , private route : Router
+export class Updatevetement implements OnInit {
+  currentvetement! : vetement;
+  constructor(private vetementService : vetementService ,private activatedRoute : ActivatedRoute , private route : Router
   ){
   }
   ngOnInit(): void {
-    this.currentVetement=this.VetementService.consulterVetement(this.activatedRoute.snapshot.params['id'])
+    this.currentvetement=this.vetementService.consultervetement(this.activatedRoute.snapshot.params['id'])
   }
-  updateVetement(){
-    this.VetementService.updateVetement(this.currentVetement);
+  updatevetement(){
+    this.vetementService.updatevetement(this.currentvetement);
     this.route.navigate(['vetement']);
   }
  }

@@ -1,26 +1,26 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { Vetement } from '../model/vetement.model';
-import { VetementService } from '../service/vetement';
+import { vetement } from '../model/vetement.model';
+import { vetementService } from '../service/vetement';
 import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-vetement',
-  imports: [CommonModule,RouterLink],
   standalone: true,
+  imports: [CommonModule,RouterLink],
   templateUrl: './vetement.html',
   styles: ``
 })
 export class VetementComponent implements OnInit {
-  vetements : Vetement[];
-  constructor(private vetementService : VetementService){
-    this.vetements=vetementService.listVetement()
+  vetements! : vetement[];
+  constructor(private vetementService : vetementService){
+    this.vetements=vetementService.listevetements()
   }
- ngOnInit(): void {
+ ngOnInit(): void{
    
  }
- supprimerVetement(vetement : Vetement) : void{
-  this.vetementService.supprimerVetement(vetement);
+ supprimerVetement(vetement : vetement) : void{
+  this.vetementService.supprimervetement(vetement);
  }
  
 }

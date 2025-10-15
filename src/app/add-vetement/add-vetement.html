@@ -1,46 +1,60 @@
 <div class="container">
   <div>
-    <h2>Ajouter un Vetement :</h2>
+    <h2>Ajouter un vetement :</h2>
   </div>
   <form>
     <div class="col-sm-2 col-md-2 col-lg-2">
-      <label>ID Vetement</label>
+      <label>ID vetement</label>
       <input
         type="text"
-        [(ngModel)]="newVetement.idVetement"
-        name="idVetement"
+        [(ngModel)]="newvetement.idvetement"
+        name="idvetement"
         class="form-control"
       />
     </div>
+
     <div class="col-sm-4 col-md-4 col-lg-4">
-      <label>Nom Vetement</label>
+      <label>Nom vetement</label>
       <input
         type="text"
-        [(ngModel)]="newVetement.nomVetement"
-        name="nomVetement"
+        [(ngModel)]="newvetement.nomvetement"
+        name="nomvetement"
         class="form-control"
       />
     </div>
+
     <div class="col-sm-2 col-md-2 col-lg-2">
-      <label>Prix Vetement</label>
+      <label>Prix vetement</label>
       <input
-        type="number"
-        [(ngModel)]="newVetement.prixVetement"
-        name="prixVetement"
+        type="text"
+        [(ngModel)]="newvetement.prixvetement"
+        name="prixvetement"
         class="form-control"
       />
     </div>
+
     <div class="col-sm-4 col-md-4 col-lg-4">
       <label>Date création</label>
       <input
         type="date"
-        [(ngModel)]="newVetement.dateCreation"
+        [(ngModel)]="newvetement.dateCreation"
         name="dateCreation"
         class="form-control"
       />
     </div>
+
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Categorie</label>
+
+      <select class="form-control form-control-lg" id="idCat" name="idCat" [(ngModel)]="newIdCat">
+        @for(cat of categories; track cat.idCat){
+        <option [value]="cat.idCat">{{ cat.nomCat }}</option>
+        }
+      </select>
+    </div>
+
     <div class="mt-2">
-      <button type="submit" (click)="addVetement()" class="btn btn-success">Ajouter</button>
+      <button type="submit" (click)="addvetement()" class="btn btn-success">Ajouter</button>
     </div>
   </form>
 </div>

@@ -1,58 +1,100 @@
 import { Injectable } from '@angular/core';
-import { Vetement } from '../model/vetement.model';
-
+import { vetement } from '../model/vetement.model';
+import { Categorie } from '../model/categorie.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
-export class VetementService {
-   vetements: Vetement[];
+export class vetementService {
+  vetements:vetement[]; //un tableau de vetement
+  vetement!:vetement;
+  categories: Categorie[];
+
   constructor() {
+    this.categories = [
+      { idCat: 1, nomCat: 'Robe' },
+      { idCat: 2, nomCat: 'Veste' },
+    ];
+
     this.vetements = [
       {
-        idVetement: 1,
-        nomVetement: 'T-Shirt Basic',
-        prixVetement: 20,
-        dateCreation: new Date('01/25/2025'),
+        idvetement: 1,
+        nomvetement: 'Robe',
+        prixvetement: '160Dt',
+        dateCreation: new Date('01/06/2025'),
+        categorie: { idCat: 1, nomCat: 'Robe' },
       },
       {
-        idVetement: 2,
-        nomVetement: 'Robe été',
-        prixVetement: 50,
-        dateCreation: new Date('08/20/2025'),
+        idvetement: 2,
+        nomvetement: 'Veste',
+        prixvetement: '120Dt',
+        dateCreation: new Date('12/17/2024'),
+        categorie: { idCat: 2, nomCat: 'Veste' },
       },
       {
-        idVetement: 3,
-        nomVetement: 'Veste en Jean',
-        prixVetement: 60,
-        dateCreation: new Date('02/17/2025'),
+        idvetement: 3,
+        nomvetement: 'Jupe',
+        prixvetement: '90Dt',
+        dateCreation: new Date('02/20/2020'),
+        categorie: { idCat: 1, nomCat: 'Robe' },
       },
     ];
   }
-  listVetement() : Vetement[]{
+
+  listevetements(): vetement[] {
     return this.vetements;
   }
-  addVetement(nwVetement : Vetement): void{
-    this.vetements.push(nwVetement);
-  }
-  supprimerVetement(vetement : Vetement) : void{
-  let conf=confirm("vous etes sur ?");
-  if (conf) {
-    const index=this.vetements.indexOf(vetement);
-  if (index>-1) {
-    this.vetements.splice(index,1);
-  }
-  }
- }
- consulterVetement(id:number): Vetement{
-  return this.vetements.find(p => p.idVetement == id)!;
 
-}
-updateVetement(vet: Vetement){
- const index = this.vetements.indexOf(vet, 0);
- if (index > -1) {
-    this.vetements.splice(index, 1);
-    this.vetements.splice(index,0,vet);
+  ajoutervetement(vete: vetement) {
+    this.vetements.push(vete);
   }
- }
+
+  supprimervetement(vete: vetement) {
+    //supprimer le vetement vete du tableau vetements
+    const index = this.vetements.indexOf(vete, 0);
+    if (index > -1) {
+      this.vetements.splice(index, 1);
+    }
+    //ou Bien
+    /*  this.vetements.forEach((cur, index) => {
+          if(vete.idvetement === cur.idvetement) {
+                this.vetements.splice(index, 1);
+             }
+       }); */
+  }
+
+  consultervetement(id: number): vetement {
+    this.vetement = this.vetements.find((p) => p.idvetement == id)!;
+    return this.vetement;
+  }
+
+  triervetements() {
+    this.vetements = this.vetements.sort((n1, n2) => {
+      if (n1.idvetement! > n2.idvetement!) {
+        return 1;
+      }
+      if (n1.idvetement! < n2.idvetement!) {
+        return -1;
+      }
+      return 0;
+    });
+  }
+
+  updatevetement(v:vetement) {
+    // console.log(p);
+    this.supprimervetement(v);
+    this.ajoutervetement(v);
+    this.triervetements();
+  }
+
+
+  listeCategories():Categorie[] {
+    return this.categories;
+  }
+
+consulterCategorie(id:number): Categorie{
+        return this.categories.find(cat => cat.idCat  == id)!;
+         }
+
+
 }
