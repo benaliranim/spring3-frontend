@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { vetement } from '../model/vetement.model';
-import { Categorie } from '../model/categorie.model';
+import { collection } from '../model/collection.model';
 
 @Injectable({
   providedIn: 'root',
@@ -8,35 +8,35 @@ import { Categorie } from '../model/categorie.model';
 export class vetementService {
   vetements:vetement[]; //un tableau de vetement
   vetement!:vetement;
-  categories: Categorie[];
+  collections: collection[];
 
   constructor() {
-    this.categories = [
-      { idCat: 1, nomCat: 'Robe' },
-      { idCat: 2, nomCat: 'Veste' },
+    this.collections = [
+      { idCat: 1, nomCat: 'été 2025' },
+      { idCat: 2, nomCat: 'automne-hiver' },
     ];
 
     this.vetements = [
       {
         idvetement: 1,
         nomvetement: 'Robe',
-        prixvetement: '160Dt',
+        prixvetement: '60Dt',
         dateCreation: new Date('01/06/2025'),
-        categorie: { idCat: 1, nomCat: 'Robe' },
+        collection: { idCat: 1, nomCat: 'été 2025' },
       },
       {
         idvetement: 2,
         nomvetement: 'Veste',
         prixvetement: '120Dt',
-        dateCreation: new Date('12/17/2024'),
-        categorie: { idCat: 2, nomCat: 'Veste' },
+        dateCreation: new Date('02/17/2025'),
+        collection: { idCat: 2, nomCat: 'automne-hiver' },
       },
       {
         idvetement: 3,
         nomvetement: 'Jupe',
         prixvetement: '90Dt',
-        dateCreation: new Date('02/20/2020'),
-        categorie: { idCat: 1, nomCat: 'Robe' },
+        dateCreation: new Date('09/20/2025'),
+        collection: { idCat: 1, nomCat: 'été 2025' },
       },
     ];
   }
@@ -88,12 +88,12 @@ export class vetementService {
   }
 
 
-  listeCategories():Categorie[] {
-    return this.categories;
+  listecollections():collection[] {
+    return this.collections;
   }
 
-consulterCategorie(id:number): Categorie{
-        return this.categories.find(cat => cat.idCat  == id)!;
+consultercollection(id:number): collection{
+        return this.collections.find(cat => cat.idCat  == id)!;
          }
 
 

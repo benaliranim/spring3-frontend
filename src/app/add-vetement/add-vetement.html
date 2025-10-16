@@ -44,10 +44,10 @@
     </div>
 
     <div class="col-sm-4 col-md-4 col-lg-4">
-      <label>Categorie</label>
+      <label>collection</label>
 
       <select class="form-control form-control-lg" id="idCat" name="idCat" [(ngModel)]="newIdCat">
-        @for(cat of categories; track cat.idCat){
+        @for(cat of collections; track cat.idCat){
         <option [value]="cat.idCat">{{ cat.nomCat }}</option>
         }
       </select>

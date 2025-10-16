@@ -1,11 +1,11 @@
-import { Categorie } from "./categorie.model";
+import { collection } from "./collection.model";
 
 export class vetement {
     idvetement! : number;
     nomvetement! : string;
     prixvetement! : string;
     dateCreation! : Date ;
-    categorie! : Categorie;
+    collection! : collection;
 
 
 }

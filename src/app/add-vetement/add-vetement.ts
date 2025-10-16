@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { vetement } from '../model/vetement.model';
 import { vetementService } from '../service/vetement';
-import { Categorie } from '../model/categorie.model';
+import { collection } from '../model/collection.model';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
@@ -16,9 +16,9 @@ export class AddvetementComponent implements OnInit {
 
   newvetement = new vetement();
   message! : string;
-  categories! : Categorie[];
+  collections! : collection[];
   newIdCat! : number;
-  newCategorie! : Categorie;
+  newcollection! : collection;
 
 
   constructor(private vetementService: vetementService,
@@ -28,12 +28,12 @@ export class AddvetementComponent implements OnInit {
 
 
   ngOnInit() {
-    this.categories = this.vetementService.listeCategories();
+    this.collections = this.vetementService.listecollections();
   }
 
 
-  addvetement(){this.newCategorie = this.vetementService.consulterCategorie(this.newIdCat);
-    this.newvetement.categorie = this.newCategorie;
+  addvetement(){this.newcollection = this.vetementService.consultercollection(this.newIdCat);
+    this.newvetement.collection = this.newcollection;
     this.vetementService.ajoutervetement(this.newvetement);
     this.router.navigate(['vetement']);
 
