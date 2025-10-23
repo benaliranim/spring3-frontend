@@ -22,7 +22,7 @@
             <td>{{ vetement.nomvetement }}</td>
             <td>{{ vetement.prixvetement }}</td>
             <td>{{ vetement.dateCreation | date : 'dd/MM/yyyy' }}</td>
-            <td>{{ vetement.collection.nomCat }}</td>
+            <td>{{ vetement.collection.nomCol }}</td>
             <td><a class="btn btn-danger" (click)="supprimerVetement(vetement)">Supprimer</a></td>
             <td>
               <a class="btn btn-success" [routerLink]="['/update-vetement', vetement.idvetement]"

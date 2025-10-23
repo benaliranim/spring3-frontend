@@ -1,0 +1,90 @@
+/* Container */
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #1c69b6; /* Couleur texte principale */
+}
+
+/* Formulaire */
+form.form-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #2c639b; /* Couleur label */
+}
+
+.form-control {
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #bdc3c7;
+    transition: all 0.3s ease;
+    background-color: #ebcbcb;
+}
+
+.form-control:focus {
+    border-color: #24f0f0; /* Couleur focus */
+    box-shadow: 0 0 8px rgba(26, 188, 156, 0.3);
+    outline: none;
+}
+
+/* Carte */
+.card {
+    border-radius: 14px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    background-color: #ffffff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+}
+
+.card-body {
+    padding: 30px;
+}
+
+/* Tableau */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+th, td {
+    padding: 14px 18px;
+    text-align: left;
+}
+
+th {
+    background-color: #1abc9c; /* Couleur entête */
+    color: #fff;
+    font-weight: 600;
+}
+
+tr:nth-child(even) {
+    background-color: #ecf0f1; /* Couleur ligne paire */
+}
+
+tr:hover {
+    background-color: #d1f2eb; /* Couleur hover */
+    transition: background-color 0.3s ease;
+}
+
+/* Message vide */
+h1 {
+    text-align: center;
+    color: #95a5a6; /* Couleur du message */
+    margin-top: 40px;
+    font-size: 1.6rem;
+    font-weight: 500;
+}

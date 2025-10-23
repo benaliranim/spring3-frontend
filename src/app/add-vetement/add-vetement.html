@@ -26,7 +26,7 @@
     <div class="col-sm-2 col-md-2 col-lg-2">
       <label>Prix vetement</label>
       <input
-        type="text"
+        type="number"
         [(ngModel)]="newvetement.prixvetement"
         name="prixvetement"
         class="form-control"
@@ -44,11 +44,11 @@
     </div>
 
     <div class="col-sm-4 col-md-4 col-lg-4">
-      <label>collection</label>
+      <label>Collection</label>
 
-      <select class="form-control form-control-lg" id="idCat" name="idCat" [(ngModel)]="newIdCat">
-        @for(cat of collections; track cat.idCat){
-        <option [value]="cat.idCat">{{ cat.nomCat }}</option>
+      <select class="form-control form-control-lg" id="idCol" name="idCol" [(ngModel)]="newIdCol">
+        @for(col of Collections; track col.idCol){
+        <option [value]="col.idCol">{{ col.nomCol }}</option>
         }
       </select>
     </div>

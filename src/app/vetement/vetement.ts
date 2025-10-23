@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { vetement } from '../model/vetement.model';
-import { vetementService } from '../service/vetement';
+import { Vetement } from '../model/vetement.model';
+import { VetementService } from '../service/vetement';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -12,14 +12,14 @@ import { RouterLink } from '@angular/router';
   styles: ``
 })
 export class VetementComponent implements OnInit {
-  vetements! : vetement[];
-  constructor(private vetementService : vetementService){
+  vetements! : Vetement[];
+  constructor(private vetementService : VetementService){
     this.vetements=vetementService.listevetements()
   }
  ngOnInit(): void{
    
  }
- supprimerVetement(vetement : vetement) : void{
+ supprimerVetement(vetement : Vetement) : void{
   this.vetementService.supprimervetement(vetement);
  }
  

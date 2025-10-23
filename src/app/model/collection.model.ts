@@ -1,4 +1,4 @@
-export class collection {
-    idCat! : number; // ou idCat? : number;
-    nomCat! : string;
+export class Collection {
+    idCol! : number; 
+    nomCol! : string;
 }

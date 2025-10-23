@@ -1,0 +1,43 @@
+<div class="container">
+  <form class="form-inline">
+    <div class="form-group mx-sm-3 mb-2 mt-2">
+      <label>Nom vetement en tapant</label>
+      <input
+        class="form-control"
+        #searchTerm
+        (keyup)="onKeyUp(searchTerm.value)"
+        placeholder="Chercher un vêtement..."
+      />
+    </div>
+  </form>
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <table class="table table-striped">
+        @if (vetements.length != 0) {
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Nom</th>
+            <th>Prix</th>
+            <th>Date</th>
+            <th>Collection</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (vetement of vetements; track vetement.idvetement; let i = $index) {
+          <tr>
+            <td>{{ i + 1 }}</td>
+            <td>{{ vetement.nomvetement }}</td>
+            <td>{{ vetement.prixvetement }}</td>
+            <td>{{ vetement.dateCreation | date : 'dd/MM/yyyy' }}</td>
+            <td>{{ vetement.collection.nomCol }}</td>
+          </tr>
+          }
+        </tbody>
+        } @else {
+        <h3>Aucun vêtement trouvé</h3>
+        }
+      </table>
+    </div>
+  </div>
+</div>

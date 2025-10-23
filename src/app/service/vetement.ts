@@ -1,55 +1,60 @@
 import { Injectable } from '@angular/core';
-import { vetement } from '../model/vetement.model';
-import { collection } from '../model/collection.model';
+import { Vetement } from '../model/vetement.model';
+import { Collection } from '../model/collection.model';
+// import { Observable,of } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
-export class vetementService {
-  vetements:vetement[]; //un tableau de vetement
-  vetement!:vetement;
-  collections: collection[];
-
+export class VetementService {
+  vetements:Vetement[]; //un tableau de vetement
+  vetement!:Vetement;
+  collection=new Collection();
+  collections: Collection[];
+  vetementsRecherche: Vetement[] = [];
+ 
   constructor() {
     this.collections = [
-      { idCat: 1, nomCat: 'été 2025' },
-      { idCat: 2, nomCat: 'automne-hiver' },
+      { idCol: 1, nomCol: 'été 2025' },
+      { idCol: 2, nomCol: 'Automne 2025' },
+      { idCol: 3, nomCol: 'Hiver 2025' },
+      { idCol: 4, nomCol: 'Printemps 2025' },
     ];
 
     this.vetements = [
       {
         idvetement: 1,
         nomvetement: 'Robe',
-        prixvetement: '60Dt',
+        prixvetement: 60,
         dateCreation: new Date('01/06/2025'),
-        collection: { idCat: 1, nomCat: 'été 2025' },
+        collection: { idCol: 1, nomCol: 'été 2025' },
       },
       {
         idvetement: 2,
         nomvetement: 'Veste',
-        prixvetement: '120Dt',
+        prixvetement: 120,
         dateCreation: new Date('02/17/2025'),
-        collection: { idCat: 2, nomCat: 'automne-hiver' },
+        collection: { idCol: 2, nomCol: 'Automne 2025' },
       },
       {
         idvetement: 3,
         nomvetement: 'Jupe',
-        prixvetement: '90Dt',
+        prixvetement: 90,
         dateCreation: new Date('09/20/2025'),
-        collection: { idCat: 1, nomCat: 'été 2025' },
+        collection: { idCol: 1, nomCol: 'été 2025' },
       },
     ];
   }
 
-  listevetements(): vetement[] {
+  listevetements(): Vetement[] {
     return this.vetements;
   }
 
-  ajoutervetement(vete: vetement) {
+  ajoutervetement(vete: Vetement) {
     this.vetements.push(vete);
   }
 
-  supprimervetement(vete: vetement) {
+  supprimervetement(vete: Vetement) {
     //supprimer le vetement vete du tableau vetements
     const index = this.vetements.indexOf(vete, 0);
     if (index > -1) {
@@ -63,7 +68,7 @@ export class vetementService {
        }); */
   }
 
-  consultervetement(id: number): vetement {
+  consultervetement(id: number): Vetement {
     this.vetement = this.vetements.find((p) => p.idvetement == id)!;
     return this.vetement;
   }
@@ -80,7 +85,7 @@ export class vetementService {
     });
   }
 
-  updatevetement(v:vetement) {
+  updatevetement(v:Vetement) {
     // console.log(p);
     this.supprimervetement(v);
     this.ajoutervetement(v);
@@ -88,13 +93,27 @@ export class vetementService {
   }
 
 
-  listecollections():collection[] {
+  listeCollections():Collection[] {
     return this.collections;
   }
-
-consultercollection(id:number): collection{
-        return this.collections.find(cat => cat.idCat  == id)!;
+  
+  consulterCollection(id:number): Collection{
+        return this.collections.find(col => col.idCol  == id)!;
          }
+         
+  rechercherParCollection(idCol: number): Vetement[] {
+    this.vetementsRecherche=[];
+
+    this.vetements.forEach((cur, index)=>{
+      if(idCol==cur.collection.idCol){
+        console.log("cur "+cur);
+        this.vetementsRecherche.push(cur);
+      }
+    });
+
+    return this.vetementsRecherche;
+         
+          }  
 
 
 }
