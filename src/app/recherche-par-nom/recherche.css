@@ -1,6 +1,6 @@
 /* Container */
 .container {
-    max-width: 900px;
+    max-width: 1200px;
     margin: 30px auto;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: #1c69b6; /* Couleur texte principale */
@@ -14,8 +14,8 @@ form.form-inline {
     margin-bottom: 30px;
 }
 
-.form-group label {
-    font-weight: 600;
+.form-group label { 
+    font-weight: 700;
     color: #2c639b; /* Couleur label */
 }
 
@@ -65,19 +65,23 @@ th, td {
     text-align: left;
 }
 
-th {
-    background-color: #1abc9c; /* Couleur entête */
-    color: #fff;
+th:hover {
+    background-color: #30eec5; /* Couleur hover */
+    transition: background-color 0.3s ease;
+    box-shadow:5px 5px 5px 5px #09eebc;
+    
     font-weight: 600;
+    
 }
 
 tr:nth-child(even) {
-    background-color: #ecf0f1; /* Couleur ligne paire */
+    background-color: #85d4e8; /* Couleur ligne paire */
 }
 
 tr:hover {
-    background-color: #d1f2eb; /* Couleur hover */
+    background-color: #30eec5; /* Couleur hover */
     transition: background-color 0.3s ease;
+    box-shadow:5px 5px 5px 5px #09eebc;
 }
 
 /* Message vide */

@@ -22,28 +22,32 @@ export class VetementService {
     ];
 
     this.vetements = [
-      {
+      { 
         idvetement: 1,
         nomvetement: 'Robe',
         prixvetement: 60,
-        dateCreation: new Date('01/06/2025'),
+        dateCreation: new Date('2025-06-01'),
         collection: { idCol: 1, nomCol: 'été 2025' },
+        email: 'robe@gmail.com' 
       },
       {
         idvetement: 2,
         nomvetement: 'Veste',
         prixvetement: 120,
-        dateCreation: new Date('02/17/2025'),
+        dateCreation: new Date('2025-02-17'),
         collection: { idCol: 2, nomCol: 'Automne 2025' },
+        email: 'veste@gmail.com' 
       },
       {
         idvetement: 3,
         nomvetement: 'Jupe',
         prixvetement: 90,
-        dateCreation: new Date('09/20/2025'),
+        dateCreation: new Date('2025-09-20'),
         collection: { idCol: 1, nomCol: 'été 2025' },
+        email: 'jupe@gmail.com' 
       },
     ];
+    
   }
 
   listevetements(): Vetement[] {

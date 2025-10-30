@@ -16,26 +16,39 @@
         @if (vetements.length != 0) {
         <thead>
           <tr>
-            <th>Id</th>
-            <th>Nom</th>
-            <th>Prix</th>
-            <th>Date</th>
-            <th>Collection</th>
+            <th>index</th>
+            <th>idvetement</th>
+            <th>nomvetement</th>
+            <th>prixvetement</th>
+            <th>dateCreation</th>
+            <th>collection</th>
+            <th>email</th>
+            <th>actions</th>
           </tr>
         </thead>
+        } @for (vetement of vetements; track vetement.idvetement; let index=$index;let
+        nbr=$count;let first=$first;let last=$last) {
         <tbody>
-          @for (vetement of vetements; track vetement.idvetement; let i = $index) {
           <tr>
-            <td>{{ i + 1 }}</td>
+            <td>{{ index + 1 }}</td>
+            <td>{{ vetement.idvetement }}</td>
             <td>{{ vetement.nomvetement }}</td>
             <td>{{ vetement.prixvetement }}</td>
             <td>{{ vetement.dateCreation | date : 'dd/MM/yyyy' }}</td>
             <td>{{ vetement.collection.nomCol }}</td>
+            <td>{{ vetement.email }}</td>
+            <td><a class="btn btn-danger" (click)="supprimerVetement(vetement)">Supprimer</a></td>
+            <td>
+              <a class="btn btn-success" [routerLink]="['/update-vetement', vetement.idvetement]"
+                >Modifier</a
+              >
+            </td>
           </tr>
-          }
         </tbody>
-        } @else {
-        <h3>Aucun vêtement trouvé</h3>
+        @if (last) {
+        <h1></h1>
+        } } @empty {
+        <h1>Aucune vetement touvé</h1>
         }
       </table>
     </div>

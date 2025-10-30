@@ -6,6 +6,7 @@ export class Vetement {
     prixvetement! :number;
     dateCreation! : Date ;
     collection! : Collection;
+    email!: string; 
 
 
 }

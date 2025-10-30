@@ -2,7 +2,7 @@
   <div class="card shadow mb-4">
     <div class="card-body">
       <table class="table table-striped">
-        @if (vetements.length!=0) {
+        @if (vetements.length != 0) {
         <thead>
           <tr>
             <th>index</th>
@@ -11,10 +11,12 @@
             <th>prixvetement</th>
             <th>dateCreation</th>
             <th>collection</th>
+            <th>email de l'ajouteur</th>
+            <th>actions</th>
           </tr>
         </thead>
-        } @for (vetement of vetements; track vetement.idvetement; let index=$index;let
-        nbr=$count;let first=$first;let last=$last) {
+        } @for (vetement of vetements; track vetement.idvetement; let index=$index; let nbr=$count;
+        let first=$first; let last=$last) {
         <tbody>
           <tr>
             <td>{{ index + 1 }}</td>
@@ -23,6 +25,7 @@
             <td>{{ vetement.prixvetement }}</td>
             <td>{{ vetement.dateCreation | date : 'dd/MM/yyyy' }}</td>
             <td>{{ vetement.collection.nomCol }}</td>
+            <td>{{ vetement.email }}</td>
             <td><a class="btn btn-danger" (click)="supprimerVetement(vetement)">Supprimer</a></td>
             <td>
               <a class="btn btn-success" [routerLink]="['/update-vetement', vetement.idvetement]"
@@ -34,7 +37,7 @@
         @if (last) {
         <h1>Nombre : {{ nbr }}</h1>
         } } @empty {
-        <h1>Aucune vetement touvé</h1>
+        <h1>Aucun vêtement trouvé</h1>
         }
       </table>
     </div>

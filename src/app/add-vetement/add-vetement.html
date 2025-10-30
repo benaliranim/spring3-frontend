@@ -1,60 +1,130 @@
 <div class="container">
   <div>
-    <h2>Ajouter un vetement :</h2>
+    <h2>Ajouter un vêtement :</h2>
   </div>
-  <form>
-    <div class="col-sm-2 col-md-2 col-lg-2">
-      <label>ID vetement</label>
+
+  <form #f="ngForm" (ngSubmit)="addvetement()">
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>ID vêtement</label>
       <input
         type="text"
-        [(ngModel)]="newvetement.idvetement"
         name="idvetement"
+        [(ngModel)]="newvetement.idvetement"
         class="form-control"
+        required
+        pattern="^[0-9]+$"
       />
+      <div
+        *ngIf="f.submitted && f.controls['idvetement']?.hasError('required')"
+        class="text-danger"
+      >
+        L’ID est obligatoire !
+      </div>
+      <div *ngIf="f.submitted && f.controls['idvetement']?.hasError('pattern')" class="text-danger">
+        L’ID doit être un nombre !
+      </div>
     </div>
 
     <div class="col-sm-4 col-md-4 col-lg-4">
-      <label>Nom vetement</label>
+      <label>Nom vêtement</label>
       <input
         type="text"
-        [(ngModel)]="newvetement.nomvetement"
         name="nomvetement"
+        [(ngModel)]="newvetement.nomvetement"
         class="form-control"
+        required
+        minlength="3"
       />
+      <div
+        *ngIf="f.submitted && f.controls['nomvetement']?.hasError('required')"
+        class="text-danger"
+      >
+        Le nom est obligatoire !
+      </div>
+      <div
+        *ngIf="f.submitted && f.controls['nomvetement']?.hasError('minlength')"
+        class="text-danger"
+      >
+        Le nom doit contenir au moins 3 caractères !
+      </div>
     </div>
 
-    <div class="col-sm-2 col-md-2 col-lg-2">
-      <label>Prix vetement</label>
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Prix vêtement</label>
       <input
         type="number"
-        [(ngModel)]="newvetement.prixvetement"
         name="prixvetement"
+        [(ngModel)]="newvetement.prixvetement"
         class="form-control"
+        required
+        min="0"
       />
+      <div
+        *ngIf="f.submitted && f.controls['prixvetement']?.hasError('required')"
+        class="text-danger"
+      >
+        Le prix est obligatoire !
+      </div>
+      <div *ngIf="f.submitted && f.controls['prixvetement']?.hasError('min')" class="text-danger">
+        Le prix doit être positif !
+      </div>
     </div>
 
     <div class="col-sm-4 col-md-4 col-lg-4">
       <label>Date création</label>
       <input
         type="date"
-        [(ngModel)]="newvetement.dateCreation"
         name="dateCreation"
+        [(ngModel)]="newvetement.dateCreation"
         class="form-control"
+        required
       />
+      <div
+        *ngIf="f.submitted && f.controls['dateCreation']?.hasError('required')"
+        class="text-danger"
+      >
+        La date est obligatoire !
+      </div>
     </div>
 
     <div class="col-sm-4 col-md-4 col-lg-4">
       <label>Collection</label>
-
-      <select class="form-control form-control-lg" id="idCol" name="idCol" [(ngModel)]="newIdCol">
-        @for(col of Collections; track col.idCol){
+      <select
+        class="form-control form-control-lg"
+        id="idCol"
+        name="idCol"
+        [(ngModel)]="newIdCol"
+        required
+      >
+        @for(col of Collections; track col.idCol) {
         <option [value]="col.idCol">{{ col.nomCol }}</option>
         }
       </select>
+      <div *ngIf="f.submitted && f.controls['idCol']?.hasError('required')" class="text-danger">
+        La collection est obligatoire !
+      </div>
     </div>
 
-    <div class="mt-2">
-      <button type="submit" (click)="addvetement()" class="btn btn-success">Ajouter</button>
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Email</label>
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="newvetement.email"
+        class="form-control"
+        required
+        email
+      />
+      <div *ngIf="f.submitted && f.controls['email']?.hasError('required')" class="text-danger">
+        L’email est obligatoire !
+      </div>
+      <div *ngIf="f.submitted && f.controls['email']?.hasError('email')" class="text-danger">
+        L’email n’est pas valide !
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <button type="submit" class="btn btn-success" [disabled]="f.invalid">Ajouter</button>
     </div>
   </form>
 </div>
