@@ -15,38 +15,71 @@ export class VetementService {
  
   constructor() {
     this.collections = [
-      { idCol: 1, nomCol: 'été 2025' },
-      { idCol: 2, nomCol: 'Automne 2025' },
-      { idCol: 3, nomCol: 'Hiver 2025' },
-      { idCol: 4, nomCol: 'Printemps 2025' },
-    ];
+  { idCol: 1, nomCol: 'été 2025' },
+  { idCol: 2, nomCol: 'Automne 2025' },
+  { idCol: 3, nomCol: 'Hiver 2025' },
+  { idCol: 4, nomCol: 'Printemps 2025' },
+];
 
-    this.vetements = [
-      { 
-        idvetement: 1,
-        nomvetement: 'Robe',
-        prixvetement: 60,
-        dateCreation: new Date('2025-06-01'),
-        collection: { idCol: 1, nomCol: 'été 2025' },
-        email: 'robe@gmail.com' 
-      },
-      {
-        idvetement: 2,
-        nomvetement: 'Veste',
-        prixvetement: 120,
-        dateCreation: new Date('2025-02-17'),
-        collection: { idCol: 2, nomCol: 'Automne 2025' },
-        email: 'veste@gmail.com' 
-      },
-      {
-        idvetement: 3,
-        nomvetement: 'Jupe',
-        prixvetement: 90,
-        dateCreation: new Date('2025-09-20'),
-        collection: { idCol: 1, nomCol: 'été 2025' },
-        email: 'jupe@gmail.com' 
-      },
-    ];
+this.vetements = [
+  { 
+    idvetement: 1,
+    nomvetement: 'Robe',
+    prixvetement: 60,
+    dateCreation: new Date('2025-06-01'),
+    collection: { idCol: 1, nomCol: 'été 2025' },
+    email: 'robe@gmail.com' 
+  },
+  {
+    idvetement: 2,
+    nomvetement: 'Veste',
+    prixvetement: 120,
+    dateCreation: new Date('2025-02-17'),
+    collection: { idCol: 2, nomCol: 'Automne 2025' },
+    email: 'veste@gmail.com' 
+  },
+  {
+    idvetement: 3,
+    nomvetement: 'Jupe',
+    prixvetement: 90,
+    dateCreation: new Date('2025-09-20'),
+    collection: { idCol: 1, nomCol: 'été 2025' },
+    email: 'jupe@gmail.com' 
+  },
+  {
+    idvetement: 4,
+    nomvetement: 'Manteau',
+    prixvetement: 180,
+    dateCreation: new Date('2025-12-10'),
+    collection: { idCol: 3, nomCol: 'Hiver 2025' },
+    email: 'manteau@gmail.com' 
+  },
+  {
+    idvetement: 5,
+    nomvetement: 'Pull',
+    prixvetement: 75,
+    dateCreation: new Date('2025-11-05'),
+    collection: { idCol: 3, nomCol: 'Hiver 2025' },
+    email: 'pull@gmail.com' 
+  },
+  {
+    idvetement: 6,
+    nomvetement: 'T-shirt',
+    prixvetement: 40,
+    dateCreation: new Date('2025-05-10'),
+    collection: { idCol: 1, nomCol: 'été 2025' },
+    email: 'tshirt@gmail.com' 
+  },
+  {
+    idvetement: 7,
+    nomvetement: 'Chemise',
+    prixvetement: 85,
+    dateCreation: new Date('2025-03-25'),
+    collection: { idCol: 4, nomCol: 'Printemps 2025' },
+    email: 'chemise@gmail.com' 
+  },
+];
+
     
   }
 

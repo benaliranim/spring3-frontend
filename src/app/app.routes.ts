@@ -5,12 +5,17 @@ import { VetementComponent } from './vetement/vetement';
 import { Updatevetement} from './update-vetement/update-vetement';
 import{RechercheParCollectionComponent} from './recherche-par-collection/recherche-par-collection';
 import { RechercheParNomComponent } from './recherche-par-nom/recherche-par-nom';
+import { Login } from './login/login';
+import { Forbidden } from './forbidden/forbidden';
+import { vetementGuard } from './service/vetement-guard';
 
 export const routes: Routes = [
     {path:"vetement",component:VetementComponent},
-    {path:"add-vetement",component:AddvetementComponent},
+    {path:"add-vetement",component:AddvetementComponent,canActivate:[vetementGuard]},
     {path:"update-vetement/:id",component:Updatevetement},
     {path: "rechercheParCollection", component : RechercheParCollectionComponent},
     { path: 'rechercheParNom', component: RechercheParNomComponent },
+    {path:'login',component:Login},
+    {path:'app-forbidden',component:Forbidden},
     {path:"",redirectTo:"vetement",pathMatch:"full"}
 ];

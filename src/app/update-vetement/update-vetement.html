@@ -1,85 +1,141 @@
-<div class="container">
-  <div>
-    <h2>Modifier un vetement :</h2>
+<div
+  class="d-flex justify-content-center align-items-center vh-100"
+  style="background: linear-gradient(135deg, #ffb6c1, #ffe4e1)"
+>
+  <div class="container p-4 shadow-lg rounded bg-white" style="max-width: 700px">
+    <h2 class="text-center mb-4" style="color: #ff69b4; font-weight: bold">Modifier un vêtement</h2>
+
+    <form #f="ngForm" (ngSubmit)="updatevetement()" novalidate>
+      <!-- Nom vêtement -->
+      <div class="mb-3">
+        <label class="form-label fw-bold">Nom vêtement</label>
+        <input
+          type="text"
+          [(ngModel)]="currentvetement.nomvetement"
+          name="nomvetement"
+          #nomvetement="ngModel"
+          class="form-control w-75"
+          required
+          minlength="3"
+        />
+        <div
+          *ngIf="(f.submitted || nomvetement.touched) && nomvetement.errors?.['required']"
+          class="text-danger"
+        >
+          Le nom est obligatoire !
+        </div>
+        <div
+          *ngIf="(f.submitted || nomvetement.touched) && nomvetement.errors?.['minlength']"
+          class="text-danger"
+        >
+          Le nom doit contenir au moins 3 caractères !
+        </div>
+      </div>
+
+      <!-- Prix vêtement -->
+      <div class="mb-3">
+        <label class="form-label fw-bold">Prix vêtement</label>
+        <input
+          type="number"
+          [(ngModel)]="currentvetement.prixvetement"
+          name="prixvetement"
+          #prixvetement="ngModel"
+          class="form-control w-75"
+          required
+          min="1"
+        />
+        <div
+          *ngIf="(f.submitted || prixvetement.touched) && prixvetement.errors?.['required']"
+          class="text-danger"
+        >
+          Le prix est obligatoire !
+        </div>
+        <div
+          *ngIf="(f.submitted || prixvetement.touched) && prixvetement.errors?.['min']"
+          class="text-danger"
+        >
+          Le prix doit être supérieur à 0 !
+        </div>
+      </div>
+
+      <!-- Date de création -->
+      <div class="mb-3">
+        <label class="form-label fw-bold">Date de création</label>
+        <input
+          type="date"
+          [ngModel]="currentvetement.dateCreation | date : 'yyyy-MM-dd'"
+          (ngModelChange)="currentvetement.dateCreation = $event"
+          name="dateCreation"
+          #dateCreation="ngModel"
+          class="form-control w-75"
+          required
+        />
+        <div
+          *ngIf="(f.submitted || dateCreation.touched) && dateCreation.errors?.['required']"
+          class="text-danger"
+        >
+          La date est obligatoire !
+        </div>
+      </div>
+
+      <!-- Collection -->
+      <div class="mb-3">
+        <label class="form-label fw-bold">Collection</label>
+        <select
+          class="form-select w-75"
+          id="idCol"
+          name="idCol"
+          [(ngModel)]="updatedColId"
+          #idCol="ngModel"
+          required
+        >
+          <option value="">-- Choisir une collection --</option>
+          <option *ngFor="let col of collections" [value]="col.idCol">
+            {{ col.nomCol }}
+          </option>
+        </select>
+        <div
+          *ngIf="(f.submitted || idCol.touched) && idCol.errors?.['required']"
+          class="text-danger"
+        >
+          La collection est obligatoire !
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label class="form-label fw-bold">Email</label>
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="currentvetement.email"
+          #email="ngModel"
+          class="form-control w-75"
+          required
+          email
+        />
+        <div
+          *ngIf="(f.submitted || email.touched) && email.errors?.['required']"
+          class="text-danger"
+        >
+          L’email est obligatoire !
+        </div>
+        <div *ngIf="(f.submitted || email.touched) && email.errors?.['email']" class="text-danger">
+          L’email n’est pas valide !
+        </div>
+      </div>
+
+      <!-- Bouton -->
+      <div class="text-center mt-4">
+        <button
+          type="submit"
+          [disabled]="!f.valid"
+          class="btn px-5 py-2 rounded-pill"
+          style="background-color: #ff69b4; color: white"
+        >
+          Modifier
+        </button>
+      </div>
+    </form>
   </div>
-
-  <form #f="ngForm" (ngSubmit)="updatevetement()" novalidate>
-    <div hidden class="col-sm-2 col-md-2 col-lg-2">
-      <label>ID vetement</label>
-      <input
-        type="text"
-        [(ngModel)]="currentvetement.idvetement"
-        name="idvetement"
-        class="form-control"
-        required
-      />
-    </div>
-
-    <div class="col-sm-4 col-md-4 col-lg-4">
-      <label>Nom vetement</label>
-      <input
-        type="text"
-        [(ngModel)]="currentvetement.nomvetement"
-        name="nomvetement"
-        class="form-control"
-        required
-        minlength="3"
-      />
-    </div>
-
-    <div class="col-sm-4 col-md-4 col-lg-4">
-      <label>Prix vetement</label>
-      <input
-        type="number"
-        [(ngModel)]="currentvetement.prixvetement"
-        name="prixvetement"
-        class="form-control"
-        required
-        min="1"
-      />
-    </div>
-
-    <div class="col-sm-4 col-md-4 col-lg-4">
-      <label>Date création</label>
-      <input
-        type="date"
-        [ngModel]="currentvetement.dateCreation | date : 'yyyy-MM-dd'"
-        (ngModelChange)="currentvetement.dateCreation = $event"
-        name="dateCreation"
-        class="form-control"
-        required
-      />
-    </div>
-
-    <div class="col-sm-4 col-md-4 col-lg-4">
-      <label>Collection</label>
-      <select
-        class="form-control form-control-lg"
-        id="idCol"
-        name="idCol"
-        [(ngModel)]="updatedColId"
-        required
-      >
-        @for(col of collections; track col.idCol) {
-        <option [value]="col.idCol">{{ col.nomCol }}</option>
-        }
-      </select>
-    </div>
-
-    <div class="col-sm-4 col-md-4 col-lg-4">
-      <label>Email</label>
-      <input
-        type="email"
-        name="email"
-        [(ngModel)]="currentvetement.email"
-        class="form-control"
-        required
-        email
-      />
-    </div>
-
-    <div class="mt-2">
-      <button type="submit" [disabled]="!f.valid" class="btn btn-success">Modifier</button>
-    </div>
-  </form>
 </div>
