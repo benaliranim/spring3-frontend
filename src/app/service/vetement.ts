@@ -1,7 +1,12 @@
 import { Injectable } from '@angular/core';
 import { Vetement } from '../model/vetement.model';
 import { Collection } from '../model/collection.model';
-// import { Observable,of } from 'rxjs';
+import { Observable } from 'rxjs';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+
+const httpOptions = {
+  headers: new HttpHeaders( {'Content-Type': 'application/json'} )
+};
 
 @Injectable({
   providedIn: 'root',
@@ -12,8 +17,9 @@ export class VetementService {
   collection=new Collection();
   collections: Collection[];
   vetementsRecherche: Vetement[] = [];
+  apiURLCol= 'http://localhost:8080/vetements/col';
  
-  constructor() {
+  constructor(private http: HttpClient) {
     this.collections = [
   { idCol: 1, nomCol: 'été 2025' },
   { idCol: 2, nomCol: 'Automne 2025' },
@@ -133,6 +139,9 @@ this.vetements = [
   listeCollections():Collection[] {
     return this.collections;
   }
+  listeCollection(): Observable<any> {
+    return this.http.get('http://localhost:8080/collections'); // Adaptez l'URL
+  }
   
   consulterCollection(id:number): Collection{
         return this.collections.find(col => col.idCol  == id)!;
@@ -151,6 +160,12 @@ this.vetements = [
     return this.vetementsRecherche;
          
           }  
-
+  ajouterCollection(col: Collection): void {
+    col.idCol = this.collections.length + 1;
+    this.collections.push(col);
+  }
+  
 
 }
+
+

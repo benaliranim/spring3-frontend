@@ -67,6 +67,6 @@ export class AddvetementComponent implements OnInit {
     this.vetementService.ajoutervetement(vetementToAdd);
 
 
-    this.router.navigate(['vetement']);
+    this.router.navigate(['vetements']);
   }
 }

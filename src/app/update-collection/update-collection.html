@@ -1,0 +1,31 @@
+<form>
+  <div [hidden]="ajout">
+    <label>ID Collection</label>
+    <input
+      type="text"
+      [(ngModel)]="collection.idCol"
+      name="idCollection"
+      class="form-control w-25"
+    />
+  </div>
+  <div>
+    <label>Nom Collection</label>
+    <input
+      type="text"
+      [(ngModel)]="collection.nomCol"
+      name="nomCollection"
+      class="form-control"
+      placeholder="Entrez un nom de Collection..."
+    />
+  </div>
+  <div class="mt-2">
+    <button
+      type="submit"
+      [disabled]="!collection.nomCol"
+      class="btn btn-success"
+      (click)="saveCollection()"
+    >
+      {{ ajout ? 'Ajouter' : 'Modifier' }}
+    </button>
+  </div>
+</form>

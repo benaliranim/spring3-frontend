@@ -28,6 +28,6 @@ export class Updatevetement implements OnInit {
   updatevetement(){
     this.currentvetement.collection=this.vetementService.consulterCollection(this.updatedColId);
     this.vetementService.updatevetement(this.currentvetement);
-    this.route.navigate(['vetement']);
+    this.route.navigate(['vetements']);
   }
  }
