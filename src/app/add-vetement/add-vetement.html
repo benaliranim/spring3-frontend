@@ -14,55 +14,44 @@
         class="mx-auto p-4 border rounded shadow-sm bg-light"
         style="max-width: 500px"
       >
-        <div class="mb-3">
-          <label class="form-label">ID vêtement</label>
-          <input type="text" formControlName="idvetement" class="form-control" />
-          <div
-            *ngIf="
-              myForm.get('idvetement')?.touched && myForm.get('idvetement')?.hasError('required')
-            "
-            class="text-danger"
-          >
-            L’ID est obligatoire !
-          </div>
-          <div *ngIf="myForm.get('idvetement')?.hasError('pattern')" class="text-danger">
-            L’ID doit être un nombre !
-          </div>
-        </div>
+        <!-- ✅ SUPPRIMÉ : Champ ID vêtement -->
 
+        <!-- Nom vêtement -->
         <div class="mb-3">
           <label class="form-label">Nom vêtement</label>
-          <input type="text" formControlName="nomvetement" class="form-control" />
+          <input type="text" formControlName="nomVetement" class="form-control" />
           <div
             *ngIf="
-              myForm.get('nomvetement')?.touched && myForm.get('nomvetement')?.hasError('required')
+              myForm.get('nomVetement')?.touched && myForm.get('nomVetement')?.hasError('required')
             "
             class="text-danger"
           >
             Le nom est obligatoire !
           </div>
-          <div *ngIf="myForm.get('nomvetement')?.hasError('minlength')" class="text-danger">
+          <div *ngIf="myForm.get('nomVetement')?.hasError('minlength')" class="text-danger">
             Le nom doit contenir au moins 3 caractères !
           </div>
         </div>
 
+        <!-- Prix vêtement -->
         <div class="mb-3">
           <label class="form-label">Prix vêtement</label>
-          <input type="number" formControlName="prixvetement" class="form-control" />
+          <input type="number" formControlName="prixVetement" class="form-control" />
           <div
             *ngIf="
-              myForm.get('prixvetement')?.touched &&
-              myForm.get('prixvetement')?.hasError('required')
+              myForm.get('prixVetement')?.touched &&
+              myForm.get('prixVetement')?.hasError('required')
             "
             class="text-danger"
           >
             Le prix est obligatoire !
           </div>
-          <div *ngIf="myForm.get('prixvetement')?.hasError('min')" class="text-danger">
+          <div *ngIf="myForm.get('prixVetement')?.hasError('min')" class="text-danger">
             Le prix doit être positif !
           </div>
         </div>
 
+        <!-- Date de création -->
         <div class="mb-3">
           <label class="form-label">Date de création</label>
           <input type="date" formControlName="dateCreation" class="form-control" />
@@ -77,6 +66,7 @@
           </div>
         </div>
 
+        <!-- Collection -->
         <div class="mb-3">
           <label class="form-label">Collection</label>
           <select formControlName="idCol" class="form-control">
@@ -91,6 +81,7 @@
           </div>
         </div>
 
+        <!-- Email -->
         <div class="mb-3">
           <label class="form-label">Email</label>
           <input type="email" formControlName="email" class="form-control" />
@@ -98,13 +89,14 @@
             *ngIf="myForm.get('email')?.touched && myForm.get('email')?.hasError('required')"
             class="text-danger"
           >
-            L’email est obligatoire !
+            L'email est obligatoire !
           </div>
           <div *ngIf="myForm.get('email')?.hasError('email')" class="text-danger">
-            L’email n’est pas valide !
+            L'email n'est pas valide !
           </div>
         </div>
 
+        <!-- Bouton -->
         <div class="mt-4 text-center">
           <button type="submit" class="btn btn-success" [disabled]="myForm.invalid">Ajouter</button>
         </div>

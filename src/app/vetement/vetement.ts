@@ -12,15 +12,35 @@ import { Auth } from '../service/auth';
   styles: ``
 })
 export class VetementComponent implements OnInit {
-  vetements! : Vetement[];
+  vetements: Vetement[] = [];
   constructor(private vetementService : VetementService , public authService: Auth){
-    this.vetements=vetementService.listevetements()
+    
   }
  ngOnInit(): void{
-   
+  this.vetementService.listevetements().subscribe({
+    next: (vets) => {
+      console.log('Vêtements chargés:', vets);
+      this.vetements = vets;
+    },
+    error: (err) => {
+      console.error('Erreur chargement vêtements:', err);
+    }
+  });
+
  }
  supprimerVetement(vetement : Vetement) : void{
-  this.vetementService.supprimervetement(vetement);
+  if (!confirm(`Êtes-vous sûr de vouloir supprimer "${vetement.nomVetement}" ?`)) {
+    return;
+  }
+  this.vetementService.supprimervetement(vetement.idVetement).subscribe({
+    next: () => {
+      // Mettre à jour l'affichage après suppression
+      this.vetements = this.vetements.filter(v => v.idVetement !== vetement.idVetement);
+    },
+    error: (err) => {
+      console.error('Erreur lors de la suppression:', err);
+    }
+  });
  }
  
 }

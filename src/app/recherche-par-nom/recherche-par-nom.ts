@@ -22,8 +22,16 @@ export class RechercheParNomComponent implements OnInit {
   constructor(private vetementService: VetementService) {}
 
   ngOnInit(): void {
-    this.allvetements = this.vetementService.listevetements();
-    this.vetements = this.allvetements;
+    this.vetementService.listevetements().subscribe({
+        next: (vetements) => {
+          this.allvetements = vetements;
+          this.vetements = this.allvetements;
+          console.log('Vêtements chargés:', this.vetements);
+        },
+        error: (err) => {
+          console.error('Erreur lors du chargement des vêtements:', err);
+        }
+      });
   }
   
   supprimerVetement(vete: Vetement) {
@@ -34,14 +42,14 @@ export class RechercheParNomComponent implements OnInit {
     }
     //ou Bien
     /*  this.vetements.forEach((cur, index) => {
-          if(vete.idvetement === cur.idvetement) {
+          if(vete.idVetement === cur.idVetement) {
                 this.vetements.splice(index, 1);
              }
        }); */
   }
   onKeyUp(filterText: string) {
     this.vetements = this.allvetements.filter(item =>
-      item.nomvetement.toLowerCase().includes(filterText.toLowerCase())
+      item.nomVetement.toLowerCase().includes(filterText.toLowerCase())
     );
   }
 }

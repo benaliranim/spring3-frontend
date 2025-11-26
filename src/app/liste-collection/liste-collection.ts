@@ -1,4 +1,3 @@
-
 import { Component, OnInit } from '@angular/core';
 import { Collection } from '../model/collection.model';
 import { VetementService } from '../service/vetement';
@@ -8,17 +7,17 @@ import { UpdateCollectionComponent } from '../update-collection/update-collectio
 @Component({
   selector: 'app-liste-collection',
   standalone: true,
-  imports: [CommonModule,UpdateCollectionComponent],
+  imports: [CommonModule, UpdateCollectionComponent],
   templateUrl: './liste-collection.html',
   styles: ``
 })
 export class ListeCollectionsComponent implements OnInit {
-  collections! : Collection[];
-  updatedCol:Collection = {"idCol":0,"nomCol":""};
+  collections: Collection[] = []; // ✅ INITIALISER AVEC UN TABLEAU VIDE
+  updatedCol: Collection = {"idCol": 0, "nomCol": "", "descriptionCol": ""};
+  ajout: boolean = true;
+  errorMessage: string = '';
 
-  ajout:boolean=true;
-
-  constructor(private vetementService : VetementService) { }
+  constructor(private vetementService: VetementService) { }
 
   ngOnInit(): void {
     this.chargerCollections();
@@ -26,31 +25,63 @@ export class ListeCollectionsComponent implements OnInit {
 
   collectionUpdated(col: Collection) {
     if (this.ajout) {
-      this.vetementService.ajouterCollection(col);
+      // Mode ajout - on attend la sauvegarde
+      return;
     } else {
-      // Pour modification - trouver et mettre à jour
-      const index = this.vetementService.collections.findIndex(c => c.idCol === col.idCol);
-      if (index > -1) {
-        this.vetementService.collections[index] = col;
+      // ✅ Mode modification - mise à jour immédiate dans le tableau
+      const index = this.collections.findIndex(c => c.idCol === col.idCol);
+      if (index !== -1) {
+        this.collections[index] = { ...col };
       }
     }
-    
-    // Réinitialiser le formulaire
-    this.updatedCol = { idCol: 0, nomCol: '' };
-    this.ajout = true;
-  
-}
-chargerCollections() {
-  
-  this.collections = this.vetementService.listeCollections();
-  console.log('Collections chargées:', this.collections);
-}
-  updateCol(col:Collection) {
-    this.updatedCol=col;
-    this.ajout=false;  
-
   }
 
+  saveCollection(col: Collection) {
+    if (this.ajout) {
+      // AJOUT
+      this.vetementService.ajouterCollection(col).subscribe({
+        next: () => {
+          this.chargerCollections();
+          this.reinitialiserFormulaire();
+        },
+        error: (err) => {
+          this.errorMessage = 'Erreur lors de l\'ajout: ' + err.message;
+        }
+      });
+    } else {
+      // MODIFICATION
+      this.vetementService.updateCollection(col).subscribe({
+        next: () => {
+          this.chargerCollections();
+          this.reinitialiserFormulaire();
+        },
+        error: (err) => {
+          this.errorMessage = 'Erreur lors de la modification: ' + err.message;
+          this.chargerCollections();
+        }
+      });
+    }
+  }
 
+  chargerCollections() {
+    this.vetementService.listeCollection().subscribe({
+      next: (cols) => {
+        this.collections = cols._embedded?.collections || []; // ✅ GARANTIR QUE CE SOIT TOUJOURS UN TABLEAU
+      },
+      error: (err) => {
+        this.collections = []; // ✅ EN CAS D'ERREUR, INITIALISER AVEC TABLEAU VIDE
+      }
+    });
+  }
 
+  updateCol(col: Collection) {
+    this.updatedCol = {...col};
+    this.ajout = false;  
+  }
+
+  reinitialiserFormulaire() {
+    this.updatedCol = { idCol: 0, nomCol: '', descriptionCol: '' };
+    this.ajout = true;
+    this.errorMessage = '';
+  }
 }

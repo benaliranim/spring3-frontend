@@ -3,8 +3,6 @@ import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { VetementService } from '../service/vetement';
-import { Vetement } from '../model/vetement.model';
-import { Collection } from '../model/collection.model';
 
 @Component({
   selector: 'app-add-vetement',
@@ -15,7 +13,7 @@ import { Collection } from '../model/collection.model';
 export class AddvetementComponent implements OnInit {
 
   myForm!: FormGroup;
-  Collections: Collection[] = [];
+  Collections: any[] = [];
 
   constructor(
     private vetementService: VetementService,
@@ -24,14 +22,18 @@ export class AddvetementComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // Charger les collections existantes depuis le service
-    this.Collections = this.vetementService.listeCollections();
+    // Charger les collections
+    this.vetementService.listeCollection().subscribe({
+      next: (cols) => {
+        this.Collections = cols._embedded?.collections || [];
+        console.log('Collections chargées:', this.Collections);
+      }
+    });
 
-    // Initialiser le formulaire réactif
+    // ✅ FORMULAIRE SANS ID - Spring génère l'ID automatiquement
     this.myForm = this.formBuilder.group({
-      idvetement: ['', [Validators.required, Validators.pattern('^[0-9]+$')]],
-      nomvetement: ['', [Validators.required, Validators.minLength(3)]],
-      prixvetement: ['', [Validators.required, Validators.min(1)]],
+      nomVetement: ['', [Validators.required, Validators.minLength(3)]],
+      prixVetement: ['', [Validators.required, Validators.min(1)]],
       dateCreation: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
       idCol: ['', Validators.required],
@@ -46,27 +48,33 @@ export class AddvetementComponent implements OnInit {
 
     const formValues = this.myForm.value;
 
-    // Vérifier si l'ID existe déjà
-    const existingIds = this.vetementService.listevetements().map(v => v.idvetement);
-    if (existingIds.includes(Number(formValues.idvetement))) {
-      alert('Cet ID existe déjà ! Veuillez en choisir un autre.');
+    // Trouver la collection complète
+    const selectedCol = this.Collections.find(col => col.idCol == formValues.idCol);
+    
+    if (!selectedCol) {
+      alert('Collection non trouvée!');
       return;
     }
 
-    // Créer le vêtement à ajouter
-    const vetementToAdd: Vetement = {
-      idvetement: Number(formValues.idvetement),
-      nomvetement: formValues.nomvetement,
-      prixvetement: Number(formValues.prixvetement),
-      dateCreation: new Date(formValues.dateCreation),
+    // ✅ NE PAS ENVOYER idVetement - Spring le génère automatiquement
+    const data: any = {
+      nomVetement: formValues.nomVetement,
+      prixVetement: Number(formValues.prixVetement),
+      dateCreation: formValues.dateCreation,
       email: formValues.email,
-      collection: this.vetementService.consulterCollection(Number(formValues.idCol))
+      collection: selectedCol
     };
 
-    // Ajouter le vêtement via le service
-    this.vetementService.ajoutervetement(vetementToAdd);
+    console.log('Données envoyées (sans ID):', data);
 
-
-    this.router.navigate(['vetements']);
+    this.vetementService.ajoutervetement(data).subscribe({
+      next: () => {
+        this.router.navigate(['vetements']);
+      },
+      error: (err) => {
+        console.error('Erreur:', err);
+        alert('Erreur lors de l\'ajout: ' + err.message);
+      }
+    });
   }
 }

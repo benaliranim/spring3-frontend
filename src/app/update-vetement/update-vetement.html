@@ -11,21 +11,21 @@
         <label class="form-label fw-bold">Nom vêtement</label>
         <input
           type="text"
-          [(ngModel)]="currentvetement.nomvetement"
-          name="nomvetement"
-          #nomvetement="ngModel"
+          [(ngModel)]="currentvetement.nomVetement"
+          name="nomVetement"
+          #nomVetement="ngModel"
           class="form-control w-75"
           required
           minlength="3"
         />
         <div
-          *ngIf="(f.submitted || nomvetement.touched) && nomvetement.errors?.['required']"
+          *ngIf="(f.submitted || nomVetement.touched) && nomVetement.errors?.['required']"
           class="text-danger"
         >
           Le nom est obligatoire !
         </div>
         <div
-          *ngIf="(f.submitted || nomvetement.touched) && nomvetement.errors?.['minlength']"
+          *ngIf="(f.submitted || nomVetement.touched) && nomVetement.errors?.['minlength']"
           class="text-danger"
         >
           Le nom doit contenir au moins 3 caractères !
@@ -37,21 +37,21 @@
         <label class="form-label fw-bold">Prix vêtement</label>
         <input
           type="number"
-          [(ngModel)]="currentvetement.prixvetement"
-          name="prixvetement"
-          #prixvetement="ngModel"
+          [(ngModel)]="currentvetement.prixVetement"
+          name="prixVetement"
+          #prixVetement="ngModel"
           class="form-control w-75"
           required
           min="1"
         />
         <div
-          *ngIf="(f.submitted || prixvetement.touched) && prixvetement.errors?.['required']"
+          *ngIf="(f.submitted || prixVetement.touched) && prixVetement.errors?.['required']"
           class="text-danger"
         >
           Le prix est obligatoire !
         </div>
         <div
-          *ngIf="(f.submitted || prixvetement.touched) && prixvetement.errors?.['min']"
+          *ngIf="(f.submitted || prixVetement.touched) && prixVetement.errors?.['min']"
           class="text-danger"
         >
           Le prix doit être supérieur à 0 !

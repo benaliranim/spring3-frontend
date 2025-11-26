@@ -3,6 +3,8 @@ import { Vetement } from '../model/vetement.model';
 import { Collection } from '../model/collection.model';
 import { Observable } from 'rxjs';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { CollectionWrapper } from '../model/CollectionWrapped.model';
+import { Auth } from './auth';
 
 const httpOptions = {
   headers: new HttpHeaders( {'Content-Type': 'application/json'} )
@@ -12,160 +14,84 @@ const httpOptions = {
   providedIn: 'root',
 })
 export class VetementService {
-  vetements:Vetement[]; //un tableau de vetement
-  vetement!:Vetement;
-  collection=new Collection();
-  collections: Collection[];
-  vetementsRecherche: Vetement[] = [];
-  apiURLCol= 'http://localhost:8080/vetements/col';
+  vetements!: Vetement[]; //un tableau de vetement
+  vetement!: Vetement;
+  collections!: Collection[];
+
+  apiURL: string = 'http://localhost:8080/vetement/api';
+  apiURLCol: string = 'http://localhost:8080/vetement/col';
+
+  constructor(private http: HttpClient,
+              private authService : Auth) {}
+
+  listevetements(): Observable<Vetement[]> {
+   /*  let jwt = this.authService.getToken();
+    jwt = "Bearer "+jwt;
+    let httpHeaders = new HttpHeaders({"Authorization":jwt}) */
+    return this.http.get<Vetement[]>(this.apiURL+"/all");
+  }
+
+  ajoutervetement(vete: Vetement): Observable<Vetement> {
+    /* let jwt = this.authService.getToken();
+    jwt = "Bearer "+jwt;
+    let httpHeaders = new HttpHeaders({"Authorization":jwt}) */
+    return this.http.post<Vetement>(this.apiURL+"/addvet", vete, httpOptions);
+  }
+
+  supprimervetement(id: number) {
+    const url = `${this.apiURL}/delvet/${id}`;
+    /* let jwt = this.authService.getToken();
+    jwt = "Bearer "+jwt;
+    let httpHeaders = new HttpHeaders({"Authorization":jwt}) */
+    return this.http.delete(url,httpOptions);
+  }
+
+  consultervetement(id: number): Observable<Vetement> {
+    const url = `${this.apiURL}/${id}`;
+    /* console.log(url);
+    let jwt = this.authService.getToken();
+    jwt = "Bearer "+jwt;
+    let httpHeaders = new HttpHeaders({"Authorization":jwt}) */
+    return this.http.get<Vetement>(url);
+  }
+
+  updatevetement(v: Vetement): Observable<Vetement> {
+    /* console.log(v.collection);
+    let jwt = this.authService.getToken();
+    jwt = "Bearer "+jwt;
+    let httpHeaders = new HttpHeaders({"Authorization":jwt}) */
+    return this.http.put<Vetement>(this.apiURL+"/updatevet", v,httpOptions);
+  }
+
  
-  constructor(private http: HttpClient) {
-    this.collections = [
-  { idCol: 1, nomCol: 'été 2025' },
-  { idCol: 2, nomCol: 'Automne 2025' },
-  { idCol: 3, nomCol: 'Hiver 2025' },
-  { idCol: 4, nomCol: 'Printemps 2025' },
-];
 
-this.vetements = [
-  { 
-    idvetement: 1,
-    nomvetement: 'Robe',
-    prixvetement: 60,
-    dateCreation: new Date('2025-06-01'),
-    collection: { idCol: 1, nomCol: 'été 2025' },
-    email: 'robe@gmail.com' 
-  },
-  {
-    idvetement: 2,
-    nomvetement: 'Veste',
-    prixvetement: 120,
-    dateCreation: new Date('2025-02-17'),
-    collection: { idCol: 2, nomCol: 'Automne 2025' },
-    email: 'veste@gmail.com' 
-  },
-  {
-    idvetement: 3,
-    nomvetement: 'Jupe',
-    prixvetement: 90,
-    dateCreation: new Date('2025-09-20'),
-    collection: { idCol: 1, nomCol: 'été 2025' },
-    email: 'jupe@gmail.com' 
-  },
-  {
-    idvetement: 4,
-    nomvetement: 'Manteau',
-    prixvetement: 180,
-    dateCreation: new Date('2025-12-10'),
-    collection: { idCol: 3, nomCol: 'Hiver 2025' },
-    email: 'manteau@gmail.com' 
-  },
-  {
-    idvetement: 5,
-    nomvetement: 'Pull',
-    prixvetement: 75,
-    dateCreation: new Date('2025-11-05'),
-    collection: { idCol: 3, nomCol: 'Hiver 2025' },
-    email: 'pull@gmail.com' 
-  },
-  {
-    idvetement: 6,
-    nomvetement: 'T-shirt',
-    prixvetement: 40,
-    dateCreation: new Date('2025-05-10'),
-    collection: { idCol: 1, nomCol: 'été 2025' },
-    email: 'tshirt@gmail.com' 
-  },
-  {
-    idvetement: 7,
-    nomvetement: 'Chemise',
-    prixvetement: 85,
-    dateCreation: new Date('2025-03-25'),
-    collection: { idCol: 4, nomCol: 'Printemps 2025' },
-    email: 'chemise@gmail.com' 
-  },
-];
-
-    
+  listeCollection(): Observable<CollectionWrapper> {
+    /* let jwt = this.authService.getToken();
+    jwt = "Bearer "+jwt;
+    let httpHeaders = new HttpHeaders({"Authorization":jwt}) */
+    return this.http.get<CollectionWrapper>(this.apiURLCol);
   }
 
-  listevetements(): Vetement[] {
-    return this.vetements;
+  consulterCollection(id: number): Collection {
+    return this.collections.find((col) => col.idCol == id)!;
   }
 
-  ajoutervetement(vete: Vetement) {
-    this.vetements.push(vete);
+  rechercherParCollection(idCol: number): Observable<Vetement[]> {
+    const url = `${this.apiURL}/vetcol/${idCol}`;
+    return this.http.get<Vetement[]>(url);
   }
 
-  supprimervetement(vete: Vetement) {
-    //supprimer le vetement vete du tableau vetements
-    const index = this.vetements.indexOf(vete, 0);
-    if (index > -1) {
-      this.vetements.splice(index, 1);
-    }
-    //ou Bien
-    /*  this.vetements.forEach((cur, index) => {
-          if(vete.idvetement === cur.idvetement) {
-                this.vetements.splice(index, 1);
-             }
-       }); */
+  rechercherParNom(nom: string): Observable<Vetement[]> {
+    const url = `${this.apiURL}/vetsByName/${nom}`;
+    return this.http.get<Vetement[]>(url);
   }
 
-  consultervetement(id: number): Vetement {
-    this.vetement = this.vetements.find((p) => p.idvetement == id)!;
-    return this.vetement;
+  ajouterCollection(col: Collection): Observable<Collection> {
+    return this.http.post<Collection>(this.apiURLCol, col, httpOptions);
   }
-
-  triervetements() {
-    this.vetements = this.vetements.sort((n1, n2) => {
-      if (n1.idvetement! > n2.idvetement!) {
-        return 1;
-      }
-      if (n1.idvetement! < n2.idvetement!) {
-        return -1;
-      }
-      return 0;
-    });
+  // Ajoutez cette méthode dans votre service
+  updateCollection(col: Collection): Observable<Collection> {
+    // ✅ CHANGEZ SEULEMENT CETTE LIGNE :
+    return this.http.post<Collection>(this.apiURLCol, col, httpOptions);
   }
-
-  updatevetement(v:Vetement) {
-    // console.log(p);
-    this.supprimervetement(v);
-    this.ajoutervetement(v);
-    this.triervetements();
-  }
-
-
-  listeCollections():Collection[] {
-    return this.collections;
-  }
-  listeCollection(): Observable<any> {
-    return this.http.get('http://localhost:8080/collections'); // Adaptez l'URL
-  }
-  
-  consulterCollection(id:number): Collection{
-        return this.collections.find(col => col.idCol  == id)!;
-         }
-         
-  rechercherParCollection(idCol: number): Vetement[] {
-    this.vetementsRecherche=[];
-
-    this.vetements.forEach((cur, index)=>{
-      if(idCol==cur.collection.idCol){
-        console.log("cur "+cur);
-        this.vetementsRecherche.push(cur);
-      }
-    });
-
-    return this.vetementsRecherche;
-         
-          }  
-  ajouterCollection(col: Collection): void {
-    col.idCol = this.collections.length + 1;
-    this.collections.push(col);
-  }
-  
-
 }
-
-

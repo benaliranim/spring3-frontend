@@ -8,26 +8,42 @@ import { Collection } from '../model/collection.model';
 
 @Component({
   selector: 'app-update-vetement',
-  imports: [FormsModule,CommonModule],
+  imports: [FormsModule, CommonModule],
   templateUrl: './update-vetement.html',
   styles: ``
 })
 export class Updatevetement implements OnInit {
-  currentvetement= new Vetement();
-  collections! : Collection[];
-  updatedColId! : number;
-  constructor(private vetementService : VetementService ,private activatedRoute : ActivatedRoute , private route : Router
-  ){
-  }
-  ngOnInit(): void {
-    this.collections = this.vetementService.listeCollections();
-    this.currentvetement=this.vetementService.consultervetement(this.activatedRoute.snapshot.params['id'])
-    this.updatedColId=this.currentvetement.collection.idCol;
+  currentvetement: any = {};
+  collections: any[] = [];
+  updatedColId: number = 0;
 
+  constructor(
+    private vetementService: VetementService,
+    private activatedRoute: ActivatedRoute,
+    private router: Router
+  ) {}
+
+  ngOnInit(): void {
+    const id = this.activatedRoute.snapshot.params['id'];
+    
+    this.vetementService.listeCollection().subscribe(cols => {
+      this.collections = cols._embedded?.collections || [];
+    });
+
+    this.vetementService.consultervetement(id).subscribe(vet => {
+      this.currentvetement = vet;
+      this.updatedColId = vet.collection?.idCol || 0;
+    });
   }
-  updatevetement(){
-    this.currentvetement.collection=this.vetementService.consulterCollection(this.updatedColId);
-    this.vetementService.updatevetement(this.currentvetement);
-    this.route.navigate(['vetements']);
+
+  updatevetement() {
+    const selectedCollection = this.collections.find(col => col.idCol == this.updatedColId);
+    if (selectedCollection) {
+      this.currentvetement.collection = selectedCollection;
+    }
+
+    this.vetementService.updatevetement(this.currentvetement).subscribe(() => {
+      this.router.navigate(['vetements']);
+    });
   }
- }
+}

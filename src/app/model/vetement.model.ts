@@ -1,9 +1,9 @@
 import { Collection } from "./collection.model";
 
 export class Vetement {
-    idvetement! : number;
-    nomvetement! : string;
-    prixvetement! :number;
+    idVetement! : number;
+    nomVetement! : string;
+    prixVetement! :number;
     dateCreation! : Date ;
     collection! : Collection;
     email!: string; 

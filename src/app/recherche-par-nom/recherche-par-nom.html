@@ -17,29 +17,29 @@
         <thead>
           <tr>
             <th>index</th>
-            <th>idvetement</th>
-            <th>nomvetement</th>
-            <th>prixvetement</th>
+            <th>idVetement</th>
+            <th>nomVetement</th>
+            <th>prixVetement</th>
             <th>dateCreation</th>
             <th>collection</th>
             <th>email</th>
             <th>actions</th>
           </tr>
         </thead>
-        } @for (vetement of vetements; track vetement.idvetement; let index=$index;let
+        } @for (vetement of vetements; track vetement.idVetement; let index=$index;let
         nbr=$count;let first=$first;let last=$last) {
         <tbody>
           <tr>
             <td>{{ index + 1 }}</td>
-            <td>{{ vetement.idvetement }}</td>
-            <td>{{ vetement.nomvetement }}</td>
-            <td>{{ vetement.prixvetement }}</td>
+            <td>{{ vetement.idVetement }}</td>
+            <td>{{ vetement.nomVetement }}</td>
+            <td>{{ vetement.prixVetement }}</td>
             <td>{{ vetement.dateCreation | date : 'dd/MM/yyyy' }}</td>
             <td>{{ vetement.collection.nomCol }}</td>
             <td>{{ vetement.email }}</td>
             <td><a class="btn btn-danger" (click)="supprimerVetement(vetement)">Supprimer</a></td>
             <td>
-              <a class="btn btn-success" [routerLink]="['/update-vetement', vetement.idvetement]"
+              <a class="btn btn-success" [routerLink]="['/update-vetement', vetement.idVetement]"
                 >Modifier</a
               >
             </td>

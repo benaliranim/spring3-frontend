@@ -8,7 +8,7 @@
     <div class="card border-0 shadow-sm">
       <div class="card-body">
         <table class="table table-hover align-middle text-center">
-          @if (vetements.length != 0) {
+          @if (vetements && vetements.length != 0) {
           <thead class="table-pink" style="background-color: #ffb6c1; color: white">
             <tr>
               <th>#</th>
@@ -18,27 +18,36 @@
               <th>Date de création</th>
               <th>Collection</th>
               <th>Email</th>
+              @if(authService.isAdmin()) {
               <th colspan="2">Actions</th>
+              }
             </tr>
           </thead>
 
-          } @for ( vetement of vetements; track vetement.idvetement; let index = $index; let nbr =
-          $count; let last = $last ) {
+          }
+
+          <!-- ✅ CORRECTION: Ajouter fallback pour IDs dupliqués -->
+          @for ( vetement of vetements; track vetement.idVetement || $index; let index = $index; let
+          nbr = $count; let last = $last ) {
           <tbody>
             <tr>
               <td>{{ index + 1 }}</td>
-              <td>{{ vetement.idvetement }}</td>
-              <td>{{ vetement.nomvetement }}</td>
-              <td>{{ vetement.prixvetement }} €</td>
+              <td>{{ vetement.idVetement }}</td>
+              <td>{{ vetement.nomVetement }}</td>
+              <td>{{ vetement.prixVetement }} €</td>
               <td>{{ vetement.dateCreation | date : 'dd/MM/yyyy' }}</td>
-              <td>{{ vetement.collection.nomCol }}</td>
+              <td>
+                @if (vetement.collection) {
+                {{ vetement.collection.nomCol }}
+                } @else { - }
+              </td>
               <td>{{ vetement.email }}</td>
               @if(authService.isAdmin()) {
 
               <td>
                 <a
                   class="btn btn-success btn-sm rounded-pill px-3"
-                  [routerLink]="['/update-vetement', vetement.idvetement]"
+                  [routerLink]="['/update-vetement', vetement.idVetement]"
                   >Modifier</a
                 >
               </td>
