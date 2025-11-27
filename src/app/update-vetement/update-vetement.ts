@@ -13,9 +13,10 @@ import { Collection } from '../model/collection.model';
   styles: ``
 })
 export class Updatevetement implements OnInit {
-  currentvetement: any = {};
-  collections: any[] = [];
+  currentvetement: Vetement = new Vetement();
+  collections: Collection[] = [];
   updatedColId: number = 0;
+  vetementId!: number;
 
   constructor(
     private vetementService: VetementService,
@@ -24,26 +25,75 @@ export class Updatevetement implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    const id = this.activatedRoute.snapshot.params['id'];
-    
-    this.vetementService.listeCollection().subscribe(cols => {
-      this.collections = cols._embedded?.collections || [];
-    });
+    this.vetementId = +this.activatedRoute.snapshot.params['id'];
+    console.log('ID du vêtement à modifier:', this.vetementId);
 
-    this.vetementService.consultervetement(id).subscribe(vet => {
-      this.currentvetement = vet;
-      this.updatedColId = vet.collection?.idCol || 0;
+    this.loadCollections();
+    this.loadVetement();
+  }
+
+  loadCollections() {
+    this.vetementService.listeCollection().subscribe({
+      next: (cols) => {
+        this.collections = cols._embedded?.collections || [];
+        console.log('Collections chargées:', this.collections);
+      },
+      error: (err) => {
+        console.error('Erreur chargement collections:', err);
+      }
+    });
+  }
+
+  loadVetement() {
+    this.vetementService.consultervetement(this.vetementId).subscribe({
+      next: (vet) => {
+        console.log('Vêtement reçu:', vet);
+        
+        // Assurez-vous que toutes les propriétés sont copiées
+        this.currentvetement = {
+          idVetement: vet.idVetement,
+          nomVetement: vet.nomVetement,
+          prixVetement: vet.prixVetement,
+          email: vet.email,
+          dateCreation: vet.dateCreation,
+          collection: vet.collection
+        };
+        
+        this.updatedColId = vet.collection?.idCol || 0;
+        console.log('Vêtement après assignation:', this.currentvetement);
+        console.log('Collection ID sélectionnée:', this.updatedColId);
+      },
+      error: (err) => {
+        console.error('Erreur chargement vêtement:', err);
+        alert('Erreur lors du chargement du vêtement');
+      }
     });
   }
 
   updatevetement() {
+    console.log('Données avant envoi:', this.currentvetement);
+    console.log('ID du vêtement:', this.currentvetement.idVetement);
+
+    // S'assurer que l'ID est présent
+    if (!this.currentvetement.idVetement) {
+      this.currentvetement.idVetement = this.vetementId;
+    }
+
+    // Mettre à jour la collection
     const selectedCollection = this.collections.find(col => col.idCol == this.updatedColId);
     if (selectedCollection) {
       this.currentvetement.collection = selectedCollection;
     }
 
-    this.vetementService.updatevetement(this.currentvetement).subscribe(() => {
-      this.router.navigate(['vetements']);
+    this.vetementService.updatevetement(this.currentvetement).subscribe({
+      next: (updatedVet) => {
+        console.log('Vêtement mis à jour avec succès:', updatedVet);
+        this.router.navigate(['vetements']);
+      },
+      error: (err) => {
+        console.error('Erreur lors de la mise à jour:', err);
+        alert('Erreur lors de la mise à jour: ' + err.message);
+      }
     });
   }
 }

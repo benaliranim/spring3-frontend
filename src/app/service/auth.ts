@@ -1,71 +1,87 @@
 import { Injectable } from '@angular/core';
-import { Router } from '@angular/router';
 import { User } from '../model/User.model';
+import { Router } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
+import { JwtHelperService } from '@auth0/angular-jwt';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class Auth {
-  users: User[] = [
-    {"username":"admin","password":"123","roles":['ADMIN']},
-    {"username":"Arij","password":"123","roles":['USER']}
-  ];
-  
+  apiURL: string = 'http://localhost:8081/users';
+  token!: string;
+  private helper = new JwtHelperService();
   public loggedUser!: string;
-  public isloggedIn: Boolean = false;
+  public isloggedIn: boolean = false;
   public roles!: string[];
+  
+  // Ajoutez ce BehaviorSubject pour notifier les changements
+  private authStatus = new BehaviorSubject<boolean>(false);
+  public authStatus$ = this.authStatus.asObservable();
 
-  constructor(private router: Router) { }
+  constructor(private router: Router, private http: HttpClient) {}
 
-  // CORRECTION : Implémenter getToken()
-  getToken(): string | null {
-    if (this.isloggedIn && this.loggedUser) {
-      // Retourner un token simulé ou récupérer depuis localStorage
-      return 'simulated-token-' + this.loggedUser;
+  login(user: User) {
+    return this.http.post<User>(this.apiURL + '/login', user, { observe: 'response' });
+  }
+
+  saveToken(jwt: string) {
+    localStorage.setItem('jwt', jwt);
+    this.token = jwt;
+    this.isloggedIn = true;
+    this.decodeJWT();
+    this.authStatus.next(true); // Notifier le changement
+  }
+
+  decodeJWT() {
+    if (this.token == undefined) return;
+    const decodedToken = this.helper.decodeToken(this.token);
+    this.roles = decodedToken.roles;
+    this.loggedUser = decodedToken.sub;
+  }
+
+  loadToken() {
+    this.token = localStorage.getItem('jwt')!;
+    this.decodeJWT();
+    if (this.token) {
+      this.authStatus.next(true); // Notifier au chargement
     }
-    return null;
+  }
+
+  getToken(): string {
+    return this.token;
+  }
+
+  isTokenExpired(): boolean {
+    return this.helper.isTokenExpired(this.token);
+  }
+
+  logout() {
+    this.loggedUser = undefined!;
+    this.roles = undefined!;
+    this.token = undefined!;
+    this.isloggedIn = false;
+    localStorage.removeItem('jwt');
+    this.authStatus.next(false); // Notifier le changement
+    this.router.navigate(['/login']);
+  }
+
+  isAdmin(): boolean {
+    if (!this.roles) {
+      this.loadToken(); // Recharger le token si roles est undefined
+      return false;
+    }
+    return this.roles.indexOf('ADMIN') >= 0;
   }
 
   setLoggedUserFromLocalStorage(login: string) {
     this.loggedUser = login;
     this.isloggedIn = true;
-    this.getUserRoles(login);
   }
-
-  getUserRoles(username: string) {
-    this.users.forEach((curUser) => {
-      if (curUser.username == username) {
-        this.roles = curUser.roles;
-      }
-    });
-  }
-
-  logout() {
-    this.isloggedIn = false;
-    this.loggedUser = undefined!;
-    this.roles = undefined!;
-    localStorage.removeItem('loggedUser');
-    localStorage.setItem('isloggedIn', String(this.isloggedIn));
-    this.router.navigate(['/login']);
-  }
-
-  SignIn(user: User): Boolean {
-    let validUser: Boolean = false;
-    this.users.forEach((curUser) => {
-      if (user.username == curUser.username && user.password == curUser.password) {
-        validUser = true;
-        this.loggedUser = curUser.username;
-        this.isloggedIn = true;
-        this.roles = curUser.roles;
-        localStorage.setItem('loggedUser', this.loggedUser);
-        localStorage.setItem('isloggedIn', String(this.isloggedIn));
-      }
-    });
-    return validUser;
-  }
-
-  isAdmin(): Boolean {
-    if (!this.roles) return false;
-    return (this.roles.indexOf('ADMIN') > -1);
+  
+  // Méthode pour rafraîchir manuellement
+  refreshAuth() {
+    this.loadToken();
   }
 }

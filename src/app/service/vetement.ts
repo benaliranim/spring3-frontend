@@ -14,7 +14,7 @@ const httpOptions = {
   providedIn: 'root',
 })
 export class VetementService {
-  vetements!: Vetement[]; //un tableau de vetement
+ // vetements!: Vetement[]; //un tableau de vetement
   vetement!: Vetement;
   collections!: Collection[];
 
@@ -22,7 +22,7 @@ export class VetementService {
   apiURLCol: string = 'http://localhost:8080/vetement/col';
 
   constructor(private http: HttpClient,
-              private authService : Auth) {}
+              ) {}
 
   listevetements(): Observable<Vetement[]> {
    /*  let jwt = this.authService.getToken();

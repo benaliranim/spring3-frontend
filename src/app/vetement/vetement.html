@@ -18,7 +18,7 @@
               <th>Date de création</th>
               <th>Collection</th>
               <th>Email</th>
-              @if(authService.isAdmin()) {
+              @if(authService.isAdmin() && isAdmin) {
               <th colspan="2">Actions</th>
               }
             </tr>
@@ -42,8 +42,8 @@
                 } @else { - }
               </td>
               <td>{{ vetement.email }}</td>
-              @if(authService.isAdmin()) {
 
+              @if(authService.isAdmin() && isAdmin) {
               <td>
                 <a
                   class="btn btn-success btn-sm rounded-pill px-3"
