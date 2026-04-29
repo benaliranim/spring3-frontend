@@ -6,14 +6,14 @@
         <div class="card-header professional-header compact-header">
           <h6 class="mb-0">
             <i class="fas fa-plus-circle me-1"></i>
-            {{ ajout ? 'Nouvelle Collection' : 'Modifier Collection' }}
+            {{ ajout ? 'Nouveau Type Meuble' : 'Modifier Type Meuble' }}
           </h6>
         </div>
         <div class="card-body p-3">
-          <app-update-collection
-            [collection]="updatedCol"
-            (collectionUpdated)="collectionUpdated($event)"
-            (collectionSaved)="saveCollection($event)"
+          <app-update-TypeMeuble
+            [TypeMeuble]="updatedCol"
+            (TypeMeubleUpdated)="TypeMeubleUpdated($event)"
+            (TypeMeublesaved)="saveTypeMeuble($event)"
             [ajout]="ajout"
             [errorMessage]="errorMessage"
           />
@@ -29,9 +29,9 @@
         >
           <h5 class="mb-0">
             <i class="fas fa-table me-2"></i>
-            Collections existantes
+            TypeMeubles existants
           </h5>
-          <span class="badge professional-badge">{{ collections.length }} collections</span>
+          <span class="badge professional-badge">{{ TypeMeubles.length }} TypeMeubles</span>
         </div>
         <div class="card-body">
           <div class="table-responsive">
@@ -45,16 +45,16 @@
                 </tr>
               </thead>
               <tbody>
-                @for(col of collections; track col.idCol) {
+                @for(col of TypeMeubles; track col.idTypeMeuble) {
                 <tr>
-                  <td class="fw-bold text-accent">#{{ col.idCol }}</td>
-                  <td class="collection-name">{{ col.nomCol }}</td>
-                  <td class="collection-desc">{{ col.descriptionCol || 'Aucune description' }}</td>
+                  <td class="fw-bold text-accent">#{{ col.idTypeMeuble }}</td>
+                  <td class="TypeMeuble-name">{{ col.nomTypeMeuble }}</td>
+                  <td class="TypeMeuble-desc">{{ col.descriptionTypeMeuble || 'Aucune description' }}</td>
                   <td class="text-center">
                     <button
                       class="btn btn-success btn-sm"
                       (click)="updateCol(col)"
-                      title="Modifier cette collection"
+                      title="Modifier cette TypeMeuble"
                     >
                       <i class="fas fa-edit me-1"></i>
                       Modifier
@@ -65,7 +65,7 @@
                 <tr>
                   <td colspan="4" class="text-center text-muted py-4">
                     <i class="fas fa-database fa-lg mb-2 opacity-50"></i>
-                    <p class="mb-0 small">Aucune collection disponible</p>
+                    <p class="mb-0 small">Aucune TypeMeuble disponible</p>
                   </td>
                 </tr>
                 }
@@ -78,10 +78,10 @@
   </div>
 </div>
 
-<!-- Styles intégrés pour le thème professionnel avec touches de rose -->
+<!-- Styles intégrés pour le thème professionnel avec touches marron -->
 <style>
   .professional-theme {
-    background-color: #fafafa;
+    background-color: #F0E6DC;
     min-height: 100vh;
     padding: 15px 0;
   }
@@ -126,9 +126,9 @@
   }
 
   .professional-header {
-    background: linear-gradient(135deg, #ffffff 0%, #fdf2f8 100%);
-    border-bottom: 1px solid #fce4ec;
-    color: #831843;
+    background: linear-gradient(135deg, #F0E6DC 0%, #E8D5C4 100%);
+    border-bottom: 1px solid #D4A574;
+    color: #8B5A3C;
     padding: 12px 16px;
     font-weight: 600;
     font-size: 0.9rem;
@@ -140,9 +140,9 @@
   }
 
   .professional-table thead th {
-    background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
-    border-bottom: 1px solid #fbcfe8;
-    color: #831843;
+    background: linear-gradient(135deg, #E8D5C4 0%, #D4A574 100%);
+    border-bottom: 1px solid #C19A6B;
+    color: #8B5A3C;
     font-weight: 600;
     padding: 10px 8px;
     font-size: 0.8rem;
@@ -152,11 +152,11 @@
 
   .professional-table tbody tr {
     transition: all 0.2s ease;
-    border-bottom: 1px solid #f8f8f8;
+    border-bottom: 1px solid #F0E6DC;
   }
 
   .professional-table tbody tr:hover {
-    background-color: #fdf2f8;
+    background-color: #E8D5C4;
   }
 
   .professional-table tbody td {
@@ -165,13 +165,13 @@
     color: #555;
   }
 
-  .collection-name {
+  .TypeMeuble-name {
     font-weight: 600;
-    color: #831843;
+    color: #8B5A3C;
     font-size: 0.85rem;
   }
 
-  .collection-desc {
+  .TypeMeuble-desc {
     color: #666;
     font-size: 0.8rem;
     line-height: 1.3;
@@ -278,8 +278,8 @@
       padding: 10px 6px;
     }
 
-    .collection-name,
-    .collection-desc,
+    .TypeMeuble-name,
+    .TypeMeuble-desc,
     .text-accent {
       font-size: 0.75rem;
     }

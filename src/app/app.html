@@ -1,6 +1,7 @@
+@if(authService.isloggedIn) {
 <nav class="navbar navbar-expand-lg navbar-light bg-light">
   <div class="container-fluid">
-    <a class="navbar-brand" href="#">Gestion des vetements</a>
+    <a class="navbar-brand" href="#">Gestion des Meubles</a>
     <button
       class="navbar-toggler"
       type="button"
@@ -15,7 +16,7 @@
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" routerLink="/vetements">Home</a>
+          <a class="nav-link active" aria-current="page" routerLink="/meubles">Home</a>
         </li>
 
         <li class="nav-item dropdown">
@@ -27,17 +28,17 @@
             data-bs-toggle="dropdown"
             aria-expanded="false"
           >
-            vetements
+            Meubles
           </a>
           <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
             @if(authService.isAdmin()) {
 
-            <li><a class="dropdown-item" routerLink="/add-vetement">Ajouter</a></li>
+            <li><a class="dropdown-item" routerLink="/add-meuble">Ajouter</a></li>
             }
-            <li><a class="dropdown-item" href="">Lister</a></li>
+            <li><a class="dropdown-item" routerLink="/meubles">Lister</a></li>
             <li>
-              <a class="dropdown-item" routerLink="/rechercheParCollection"
-                >Recherche Par Collection</a
+              <a class="dropdown-item" routerLink="/rechercheParTypeMeuble"
+                >Recherche Par TypeMeuble</a
               >
             </li>
             <li>
@@ -45,7 +46,7 @@
             </li>
             @if(authService.isAdmin()) {
             <li>
-              <a class="dropdown-item" routerLink="/listeCollections">Gestion des Collections</a>
+              <a class="dropdown-item" routerLink="/liste-typemeuble">Gestion des TypeMeubles</a>
             </li>
             }
           </ul>
@@ -78,5 +79,6 @@
     </div>
   </div>
 </nav>
+}
 
 <router-outlet />

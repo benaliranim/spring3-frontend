@@ -2,45 +2,45 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { VetementService } from '../service/vetement';
+import { MeubleService } from '../service/meuble';
 
 @Component({
-  selector: 'app-add-vetement',
+  selector: 'app-add-Meuble',
   standalone: true,
   imports: [CommonModule, FormsModule, ReactiveFormsModule],
-  templateUrl: './add-vetement.html',
+  templateUrl: './add-Meuble.html',
 })
-export class AddvetementComponent implements OnInit {
+export class AddMeubleComponent implements OnInit {
 
   myForm!: FormGroup;
-  Collections: any[] = [];
+  TypeMeubles: any[] = [];
 
   constructor(
-    private vetementService: VetementService,
+    private MeubleService: MeubleService,
     private router: Router,
     private formBuilder: FormBuilder
   ) {}
 
   ngOnInit(): void {
-    // Charger les collections
-    this.vetementService.listeCollection().subscribe({
+    // Charger les TypeMeubles
+    this.MeubleService.listeTypeMeuble().subscribe({
       next: (cols) => {
-        this.Collections = cols._embedded?.collections || [];
-        console.log('Collections chargées:', this.Collections);
+        this.TypeMeubles = cols;
+        console.log('TypeMeubles chargées:', this.TypeMeubles);
       }
     });
 
     // ✅ FORMULAIRE SANS ID - Spring génère l'ID automatiquement
     this.myForm = this.formBuilder.group({
-      nomVetement: ['', [Validators.required, Validators.minLength(3)]],
-      prixVetement: ['', [Validators.required, Validators.min(1)]],
+      nomMeuble: ['', [Validators.required, Validators.minLength(3)]],
+      prixMeuble: ['', [Validators.required, Validators.min(1)]],
       dateCreation: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
-      idCol: ['', Validators.required],
+      idTypeMeuble: ['', Validators.required],
     });
   }
 
-  addvetement(): void {
+  addMeuble(): void {
     if (this.myForm.invalid) {
       this.myForm.markAllAsTouched();
       return;
@@ -48,28 +48,28 @@ export class AddvetementComponent implements OnInit {
 
     const formValues = this.myForm.value;
 
-    // Trouver la collection complète
-    const selectedCol = this.Collections.find(col => col.idCol == formValues.idCol);
+    // Trouver la TypeMeuble complète
+    const selectedCol = this.TypeMeubles.find(col => col.idTypeMeuble == formValues.idTypeMeuble);
     
     if (!selectedCol) {
-      alert('Collection non trouvée!');
+      alert('TypeMeuble non trouvée!');
       return;
     }
 
-    // ✅ NE PAS ENVOYER idVetement - Spring le génère automatiquement
+    // ✅ NE PAS ENVOYER idMeuble - Spring le génère automatiquement
     const data: any = {
-      nomVetement: formValues.nomVetement,
-      prixVetement: Number(formValues.prixVetement),
+      nomMeuble: formValues.nomMeuble,
+      prixMeuble: Number(formValues.prixMeuble),
       dateCreation: formValues.dateCreation,
       email: formValues.email,
-      collection: selectedCol
+      TypeMeuble: selectedCol
     };
 
     console.log('Données envoyées (sans ID):', data);
 
-    this.vetementService.ajoutervetement(data).subscribe({
+    this.MeubleService.ajouterMeuble(data).subscribe({
       next: () => {
-        this.router.navigate(['vetements']);
+        this.router.navigate(['meubles']);
       },
       error: (err) => {
         console.error('Erreur:', err);

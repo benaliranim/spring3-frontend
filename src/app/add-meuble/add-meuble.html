@@ -1,52 +1,52 @@
 <div class="container mt-2">
   <div
     class="d-flex justify-content-center align-items-center vh-100"
-    style="background-color: #ffe6f2"
+    style="background-color: #F5E6D3"
   >
-    <div class="p-4 border rounded shadow-sm bg-white" style="width: 450px; border-color: #ff80bf">
+    <div class="p-4 border rounded shadow-sm bg-white" style="width: 450px; border-color: #C19A6B">
       <div class="text-center mb-4">
-        <h2 class="fw-bold" style="color: #ff4da6">Ajouter un vêtement :</h2>
+        <h2 class="fw-bold" style="color: #8B5A3C">Ajouter un meuble :</h2>
       </div>
 
       <form
         [formGroup]="myForm"
-        (ngSubmit)="addvetement()"
+        (ngSubmit)="addMeuble()"
         class="mx-auto p-4 border rounded shadow-sm bg-light"
         style="max-width: 500px"
       >
-        <!-- ✅ SUPPRIMÉ : Champ ID vêtement -->
+        <!-- ✅ SUPPRIMÉ : Champ ID meuble -->
 
-        <!-- Nom vêtement -->
+        <!-- Nom meuble -->
         <div class="mb-3">
-          <label class="form-label">Nom vêtement</label>
-          <input type="text" formControlName="nomVetement" class="form-control" />
+          <label class="form-label">Nom meuble</label>
+          <input type="text" formControlName="nomMeuble" class="form-control" />
           <div
             *ngIf="
-              myForm.get('nomVetement')?.touched && myForm.get('nomVetement')?.hasError('required')
+              myForm.get('nomMeuble')?.touched && myForm.get('nomMeuble')?.hasError('required')
             "
             class="text-danger"
           >
             Le nom est obligatoire !
           </div>
-          <div *ngIf="myForm.get('nomVetement')?.hasError('minlength')" class="text-danger">
+          <div *ngIf="myForm.get('nomMeuble')?.hasError('minlength')" class="text-danger">
             Le nom doit contenir au moins 3 caractères !
           </div>
         </div>
 
-        <!-- Prix vêtement -->
+        <!-- Prix meuble -->
         <div class="mb-3">
-          <label class="form-label">Prix vêtement</label>
-          <input type="number" formControlName="prixVetement" class="form-control" />
+          <label class="form-label">Prix meuble</label>
+          <input type="number" formControlName="prixMeuble" class="form-control" />
           <div
             *ngIf="
-              myForm.get('prixVetement')?.touched &&
-              myForm.get('prixVetement')?.hasError('required')
+              myForm.get('prixMeuble')?.touched &&
+              myForm.get('prixMeuble')?.hasError('required')
             "
             class="text-danger"
           >
             Le prix est obligatoire !
           </div>
-          <div *ngIf="myForm.get('prixVetement')?.hasError('min')" class="text-danger">
+          <div *ngIf="myForm.get('prixMeuble')?.hasError('min')" class="text-danger">
             Le prix doit être positif !
           </div>
         </div>
@@ -66,18 +66,18 @@
           </div>
         </div>
 
-        <!-- Collection -->
+        <!-- TypeMeuble -->
         <div class="mb-3">
-          <label class="form-label">Collection</label>
-          <select formControlName="idCol" class="form-control">
-            <option value="">-- Choisir une collection --</option>
-            <option *ngFor="let col of Collections" [value]="col.idCol">{{ col.nomCol }}</option>
+          <label class="form-label">TypeMeuble</label>
+          <select formControlName="idTypeMeuble" class="form-control">
+            <option value="">-- Choisir une TypeMeuble --</option>
+            <option *ngFor="let col of TypeMeubles" [value]="col.idTypeMeuble">{{ col.nomTypeMeuble }}</option>
           </select>
           <div
-            *ngIf="myForm.get('idCol')?.touched && myForm.get('idCol')?.hasError('required')"
+            *ngIf="myForm.get('idTypeMeuble')?.touched && myForm.get('idTypeMeuble')?.hasError('required')"
             class="text-danger"
           >
-            La collection est obligatoire !
+            La TypeMeuble est obligatoire !
           </div>
         </div>
 

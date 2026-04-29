@@ -1,25 +1,25 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { Collection } from '../model/collection.model';
+import { TypeMeuble } from '../model/typemeuble.model';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'app-update-collection',
+  selector: 'app-update-TypeMeuble',
   standalone: true,
   imports: [FormsModule, CommonModule],
-  templateUrl: './update-collection.html',
+  templateUrl: './update-TypeMeuble.html',
   styles: ``
 })
-export class UpdateCollectionComponent implements OnInit {
+export class UpdateTypeMeubleComponent implements OnInit {
 
   @Input()
-  collection: Collection = { idCol: 0, nomCol: '', descriptionCol: '' };
+  TypeMeuble: TypeMeuble = { idTypeMeuble: 0, nomTypeMeuble: '', descriptionTypeMeuble: '' };
 
   @Output() 
-  collectionUpdated = new EventEmitter<Collection>(); // Mise à jour temps réel
+  TypeMeubleUpdated = new EventEmitter<TypeMeuble>(); // Mise à jour temps réel
 
   @Output()
-  collectionSaved = new EventEmitter<Collection>(); // Sauvegarde finale
+  TypeMeublesaved = new EventEmitter<TypeMeuble>(); // Sauvegarde finale
 
   @Input()
   ajout!: boolean;
@@ -31,7 +31,7 @@ export class UpdateCollectionComponent implements OnInit {
 
   // ✅ MISE À JOUR EN TEMPS RÉEL AVEC DÉLAI POUR ÉVITER TROP DE REQUÊTES
   onInputChange() {
-    if (!this.ajout && this.collection.idCol !== 0) {
+    if (!this.ajout && this.TypeMeuble.idTypeMeuble !== 0) {
       // Clear previous timeout
       if (this.updateTimeout) {
         clearTimeout(this.updateTimeout);
@@ -39,33 +39,33 @@ export class UpdateCollectionComponent implements OnInit {
       
       // Emit after a short delay (500ms)
       this.updateTimeout = setTimeout(() => {
-        this.collectionUpdated.emit({...this.collection});
+        this.TypeMeubleUpdated.emit({...this.TypeMeuble});
       }, 500);
     }
   }
 
   ngOnInit(): void {
-    console.log("ngOnInit du composant UpdateCollection ", this.collection);
+    console.log("ngOnInit du composant UpdateTypeMeuble ", this.TypeMeuble);
   }
 
   // ✅ SAUVEGARDE FINALE
-  saveCollection() {
+  saveTypeMeuble() {
     if (this.ajout) {
       // Pour l'ajout, ne pas envoyer l'ID
-      const collectionToAdd = {
-        nomCol: this.collection.nomCol,
-        descriptionCol: this.collection.descriptionCol
+      const TypeMeubleToAdd = {
+        nomTypeMeuble: this.TypeMeuble.nomTypeMeuble,
+        descriptionTypeMeuble: this.TypeMeuble.descriptionTypeMeuble
       };
-      this.collectionSaved.emit(collectionToAdd);
+      this.TypeMeublesaved.emit(TypeMeubleToAdd);
     } else {
       // Pour la modification, envoyer l'ID existant
-      this.collectionSaved.emit(this.collection);
+      this.TypeMeublesaved.emit(this.TypeMeuble);
     }
   }
 
   // ✅ Annuler la modification
   cancelUpdate() {
-    this.collectionSaved.emit({ idCol: 0, nomCol: '', descriptionCol: '' });
+    this.TypeMeublesaved.emit({ idTypeMeuble: 0, nomTypeMeuble: '', descriptionTypeMeuble: '' });
   }
 
   // ✅ Effacer l'erreur

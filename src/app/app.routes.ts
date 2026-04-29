@@ -1,22 +1,26 @@
 import { Component } from '@angular/core';
 import { Routes } from '@angular/router';
-import { AddvetementComponent } from './add-vetement/add-vetement';
-import { VetementComponent } from './vetement/vetement';
-import { Updatevetement} from './update-vetement/update-vetement';
+import { AddMeubleComponent } from './add-meuble/add-meuble';
+import { MeubleComponent } from './meuble/meuble';
+import { UpdateMeuble} from './update-meuble/update-meuble';
 import { Login } from './login/login';
 import { Forbidden } from './forbidden/forbidden';
-import { vetementGuard } from './service/vetement-guard';
-import { ListeCollectionsComponent } from './liste-collection/liste-collection';
+import { MeubleGuard } from './service/meuble-guard';
+import { ListeTypeMeublesComponent } from './liste-typemeuble/liste-typemeuble';
 import { RechercheParNomComponent } from './recherche-par-nom/recherche-par-nom';
-import { RechercheParCollectionComponent } from './recherche-par-collection/recherche-par-collection';
+import { RechercheParTypeMeubleComponent } from './recherche-par-typemeuble/recherche-par-typemeuble';
+import { RegisterComponent } from './register/register';
+import { VerifEmailComponent } from './verif-email/verif-email';
 export const routes: Routes = [
-    {path:"vetements",component:VetementComponent},
-    {path:"add-vetement",component:AddvetementComponent,canActivate:[vetementGuard]},
-    {path:"update-vetement/:id",component:Updatevetement},
-    {path: "rechercheParCollection", component : RechercheParCollectionComponent},
+    {path:"meubles",component:MeubleComponent},
+    {path:"add-meuble",component:AddMeubleComponent,canActivate:[MeubleGuard]},
+    {path:"update-meuble/:id",component:UpdateMeuble},
+    {path: "rechercheParTypeMeuble", component : RechercheParTypeMeubleComponent},
     { path: 'rechercheParNom', component: RechercheParNomComponent },
     {path:'app-forbidden',component:Forbidden},
-    {path:'listeCollections',component:ListeCollectionsComponent},
+    {path:'liste-typemeuble',component:ListeTypeMeublesComponent},
     {path:'app-login',component:Login},
-    {path:"",redirectTo:"vetements",pathMatch:"full"}
+    {path:'register',component:RegisterComponent},
+    {path:'verifEmail',component:VerifEmailComponent},
+    {path:"",redirectTo:"meubles",pathMatch:"full"}
 ];

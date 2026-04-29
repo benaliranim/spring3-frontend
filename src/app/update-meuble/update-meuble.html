@@ -1,57 +1,57 @@
 <div
   class="d-flex justify-content-center align-items-center vh-100"
-  style="background: linear-gradient(135deg, #ffb6c1, #ffe4e1)"
+  style="background: linear-gradient(135deg, #D4A574, #E8D5C4)"
 >
   <div class="container p-4 shadow-lg rounded bg-white" style="max-width: 700px">
-    <h2 class="text-center mb-4" style="color: #ff69b4; font-weight: bold">Modifier un vêtement</h2>
+    <h2 class="text-center mb-4" style="color: #8B5A3C; font-weight: bold">Modifier un meuble</h2>
 
-    <form #f="ngForm" (ngSubmit)="updatevetement()" novalidate>
-      <!-- Nom vêtement -->
+    <form #f="ngForm" (ngSubmit)="updateMeuble()" novalidate>
+      <!-- Nom meuble -->
       <div class="mb-3">
-        <label class="form-label fw-bold">Nom vêtement</label>
+        <label class="form-label fw-bold">Nom meuble</label>
         <input
           type="text"
-          [(ngModel)]="currentvetement.nomVetement"
-          name="nomVetement"
-          #nomVetement="ngModel"
+          [(ngModel)]="currentMeuble.nomMeuble"
+          name="nomMeuble"
+          #nomMeuble="ngModel"
           class="form-control w-75"
           required
           minlength="3"
         />
         <div
-          *ngIf="(f.submitted || nomVetement.touched) && nomVetement.errors?.['required']"
+          *ngIf="(f.submitted || nomMeuble.touched) && nomMeuble.errors?.['required']"
           class="text-danger"
         >
           Le nom est obligatoire !
         </div>
         <div
-          *ngIf="(f.submitted || nomVetement.touched) && nomVetement.errors?.['minlength']"
+          *ngIf="(f.submitted || nomMeuble.touched) && nomMeuble.errors?.['minlength']"
           class="text-danger"
         >
           Le nom doit contenir au moins 3 caractères !
         </div>
       </div>
 
-      <!-- Prix vêtement -->
+      <!-- Prix meuble -->
       <div class="mb-3">
-        <label class="form-label fw-bold">Prix vêtement</label>
+        <label class="form-label fw-bold">Prix meuble</label>
         <input
           type="number"
-          [(ngModel)]="currentvetement.prixVetement"
-          name="prixVetement"
-          #prixVetement="ngModel"
+          [(ngModel)]="currentMeuble.prixMeuble"
+          name="prixMeuble"
+          #prixMeuble="ngModel"
           class="form-control w-75"
           required
           min="1"
         />
         <div
-          *ngIf="(f.submitted || prixVetement.touched) && prixVetement.errors?.['required']"
+          *ngIf="(f.submitted || prixMeuble.touched) && prixMeuble.errors?.['required']"
           class="text-danger"
         >
           Le prix est obligatoire !
         </div>
         <div
-          *ngIf="(f.submitted || prixVetement.touched) && prixVetement.errors?.['min']"
+          *ngIf="(f.submitted || prixMeuble.touched) && prixMeuble.errors?.['min']"
           class="text-danger"
         >
           Le prix doit être supérieur à 0 !
@@ -63,8 +63,8 @@
         <label class="form-label fw-bold">Date de création</label>
         <input
           type="date"
-          [ngModel]="currentvetement.dateCreation | date : 'yyyy-MM-dd'"
-          (ngModelChange)="currentvetement.dateCreation = $event"
+          [ngModel]="currentMeuble.dateCreation | date : 'yyyy-MM-dd'"
+          (ngModelChange)="currentMeuble.dateCreation = $event"
           name="dateCreation"
           #dateCreation="ngModel"
           class="form-control w-75"
@@ -78,27 +78,27 @@
         </div>
       </div>
 
-      <!-- Collection -->
+      <!-- TypeMeuble -->
       <div class="mb-3">
-        <label class="form-label fw-bold">Collection</label>
+        <label class="form-label fw-bold">TypeMeuble</label>
         <select
           class="form-select w-75"
-          id="idCol"
-          name="idCol"
+          id="idTypeMeuble"
+          name="idTypeMeuble"
           [(ngModel)]="updatedColId"
-          #idCol="ngModel"
+          #idTypeMeuble="ngModel"
           required
         >
-          <option value="">-- Choisir une collection --</option>
-          <option *ngFor="let col of collections" [value]="col.idCol">
-            {{ col.nomCol }}
+          <option value="">-- Choisir une TypeMeuble --</option>
+          <option *ngFor="let col of TypeMeubles" [value]="col.idTypeMeuble">
+            {{ col.nomTypeMeuble }}
           </option>
         </select>
         <div
-          *ngIf="(f.submitted || idCol.touched) && idCol.errors?.['required']"
+          *ngIf="(f.submitted || idTypeMeuble.touched) && idTypeMeuble.errors?.['required']"
           class="text-danger"
         >
-          La collection est obligatoire !
+          La TypeMeuble est obligatoire !
         </div>
       </div>
 
@@ -108,7 +108,7 @@
         <input
           type="email"
           name="email"
-          [(ngModel)]="currentvetement.email"
+          [(ngModel)]="currentMeuble.email"
           #email="ngModel"
           class="form-control w-75"
           required
@@ -131,7 +131,7 @@
           type="submit"
           [disabled]="!f.valid"
           class="btn px-5 py-2 rounded-pill"
-          style="background-color: #ff69b4; color: white"
+          style="background-color: #D4A574; color: white"
         >
           Modifier
         </button>

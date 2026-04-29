@@ -1,30 +1,30 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { Vetement } from '../model/vetement.model';
-import { VetementService } from '../service/vetement';
+import { Meuble } from '../model/meuble.model';
+import { MeubleService } from '../service/meuble';
 import { RouterLink } from '@angular/router';
 import { Auth } from '../service/auth';
 import { Subscription } from 'rxjs';
 
 @Component({
-  selector: 'app-vetement',
+  selector: 'app-Meuble',
   standalone: true,
   imports: [CommonModule, RouterLink],
-  templateUrl: './vetement.html',
+  templateUrl: './Meuble.html',
   styles: ``
 })
-export class VetementComponent implements OnInit, OnDestroy {
-  vetements: Vetement[] = [];
+export class MeubleComponent implements OnInit, OnDestroy {
+  Meubles: Meuble[] = [];
   isAdmin: boolean = false;
   private authSubscription!: Subscription;
 
   constructor(
-    private vetementService: VetementService,
+    private MeubleService: MeubleService,
     public authService: Auth
   ) {}
 
   ngOnInit(): void {
-    this.loadVetements();
+    this.loadMeubles();
     
     // S'abonner aux changements d'authentification
     this.authSubscription = this.authService.authStatus$.subscribe(() => {
@@ -41,14 +41,14 @@ export class VetementComponent implements OnInit, OnDestroy {
     }
   }
 
-  loadVetements() {
-    this.vetementService.listevetements().subscribe({
+  loadMeubles() {
+    this.MeubleService.listeMeubles().subscribe({
       next: (vets) => {
-        console.log('Vêtements chargés:', vets);
-        this.vetements = vets;
+        console.log('Meubles chargés:', vets);
+        this.Meubles = vets;
       },
       error: (err) => {
-        console.error('Erreur chargement vêtements:', err);
+        console.error('Erreur chargement meubles:', err);
       }
     });
   }
@@ -60,13 +60,13 @@ export class VetementComponent implements OnInit, OnDestroy {
     console.log('isLoggedIn:', this.authService.isloggedIn);
   }
 
-  supprimerVetement(vetement: Vetement): void {
-    if (!confirm(`Êtes-vous sûr de vouloir supprimer "${vetement.nomVetement}" ?`)) {
+  supprimerMeuble(Meuble: Meuble): void {
+    if (!confirm(`Êtes-vous sûr de vouloir supprimer "${Meuble.nomMeuble}" ?`)) {
       return;
     }
-    this.vetementService.supprimervetement(vetement.idVetement).subscribe({
+    this.MeubleService.supprimerMeuble(Meuble.idMeuble).subscribe({
       next: () => {
-        this.vetements = this.vetements.filter(v => v.idVetement !== vetement.idVetement);
+        this.Meubles = this.Meubles.filter(v => v.idMeuble !== Meuble.idMeuble);
       },
       error: (err) => {
         console.error('Erreur lors de la suppression:', err);

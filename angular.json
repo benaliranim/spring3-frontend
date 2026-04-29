@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "Vetements": {
+    "Meubles": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -60,10 +60,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "Vetements:build:production"
+              "buildTarget": "Meubles:build:production"
             },
             "development": {
-              "buildTarget": "Vetements:build:development"
+              "buildTarget": "Meubles:build:development"
             }
           },
           "defaultConfiguration": "development"

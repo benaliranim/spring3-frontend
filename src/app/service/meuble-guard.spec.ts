@@ -1,11 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import { CanActivateFn } from '@angular/router';
 
-import { vetementGuard } from './vetement-guard';
+import { MeubleGuard } from './Meuble-guard';
 
-describe('vetementGuard', () => {
+describe('MeubleGuard', () => {
   const executeGuard: CanActivateFn = (...guardParameters) => 
-      TestBed.runInInjectionContext(() => vetementGuard(...guardParameters));
+      TestBed.runInInjectionContext(() => MeubleGuard(...guardParameters));
 
   beforeEach(() => {
     TestBed.configureTestingModule({});

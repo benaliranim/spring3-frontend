@@ -1,8 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Vetement } from '../model/vetement.model';
-import { VetementService } from '../service/vetement';
+import { Meuble } from '../model/meuble.model';
+import { MeubleService } from '../service/meuble';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -13,43 +13,43 @@ import { RouterLink } from '@angular/router';
   styleUrls: ['./recherche.css']
 })
 export class RechercheParNomComponent implements OnInit {
-  nomVetement!: string;
-  allvetements: Vetement[] = []; 
-  vetements: Vetement[] = [];
+  nomMeuble!: string;
+  allMeubles: Meuble[] = []; 
+  Meubles: Meuble[] = [];
   searchTerm!: string;
-  idCol!: number;
+  idTypeMeuble!: number;
 
-  constructor(private vetementService: VetementService) {}
+  constructor(private MeubleService: MeubleService) {}
 
   ngOnInit(): void {
-    this.vetementService.listevetements().subscribe({
-        next: (vetements) => {
-          this.allvetements = vetements;
-          this.vetements = this.allvetements;
-          console.log('Vêtements chargés:', this.vetements);
+    this.MeubleService.listeMeubles().subscribe({
+        next: (Meubles) => {
+          this.allMeubles = Meubles;
+          this.Meubles = this.allMeubles;
+          console.log('Meubles chargés:', this.Meubles);
         },
         error: (err) => {
-          console.error('Erreur lors du chargement des vêtements:', err);
+          console.error('Erreur lors du chargement des meubles:', err);
         }
       });
   }
   
-  supprimerVetement(vete: Vetement) {
-    //supprimer le vetement vete du tableau vetements
-    const index = this.vetements.indexOf(vete, 0);
+  supprimerMeuble(vete: Meuble) {
+    //supprimer le Meuble vete du tableau Meubles
+    const index = this.Meubles.indexOf(vete, 0);
     if (index > -1) {
-      this.vetements.splice(index, 1);
+      this.Meubles.splice(index, 1);
     }
     //ou Bien
-    /*  this.vetements.forEach((cur, index) => {
-          if(vete.idVetement === cur.idVetement) {
-                this.vetements.splice(index, 1);
+    /*  this.Meubles.forEach((cur, index) => {
+          if(vete.idMeuble === cur.idMeuble) {
+                this.Meubles.splice(index, 1);
              }
        }); */
   }
   onKeyUp(filterText: string) {
-    this.vetements = this.allvetements.filter(item =>
-      item.nomVetement.toLowerCase().includes(filterText.toLowerCase())
+    this.Meubles = this.allMeubles.filter(item =>
+      item.nomMeuble.toLowerCase().includes(filterText.toLowerCase())
     );
   }
 }

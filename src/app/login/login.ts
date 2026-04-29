@@ -1,18 +1,20 @@
 import { Component, OnInit } from '@angular/core';
-import { User } from '../model/User.model';
+import { User } from '../model/user.model';
 import { FormsModule } from '@angular/forms';
 import { Auth } from '../service/auth';
-import { Route, Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-login',
-  imports: [FormsModule],
+  standalone: true,
+  imports: [FormsModule, RouterLink],
   templateUrl: './login.html',
   styles: ``,
 })
 export class Login implements OnInit {
   user = new User();
   err : number=0;
+  message : string = "login ou mot de passe erronés..";
   constructor(private authService: Auth, private router: Router) {}
   ngOnInit(): void {}
   /*
@@ -31,6 +33,9 @@ export class Login implements OnInit {
     },
     error: (err: any) => {
     this.err = 1;
+    if (err?.error?.errorCause == 'disabled') {
+      this.message = "Utilisateur désactivé, Veuillez contacter votre Administrateur";
+    }
     }
     });
   }

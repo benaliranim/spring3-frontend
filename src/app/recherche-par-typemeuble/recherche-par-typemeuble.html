@@ -1,16 +1,16 @@
 <div class="container simple-theme">
-  <!-- Sélecteur de Collections -->
+  <!-- Sélecteur de TypeMeubles -->
   <div class="select-section">
-    <label>Collections</label>
-    <select class="form-select" [(ngModel)]="IdCollection" (change)="onChange()">
-      <option *ngFor="let col of collections" value="{{ col.idCol }}">{{ col.nomCol }}</option>
+    <label>TypeMeubles</label>
+    <select class="form-select" [(ngModel)]="IdTypeMeuble" (change)="onChange()">
+      <option *ngFor="let col of TypeMeubles" value="{{ col.idTypeMeuble }}">{{ col.nomTypeMeuble }}</option>
     </select>
   </div>
 
-  <!-- Tableau des Vêtements -->
+  <!-- Tableau des Meubles -->
   <div class="table-section">
     <table class="simple-table">
-      @if (vetements.length!=0) {
+      @if (Meubles.length!=0) {
       <thead>
         <tr>
           <th>#</th>
@@ -18,39 +18,39 @@
           <th>Nom</th>
           <th>Prix</th>
           <th>Date</th>
-          <th>Collection</th>
+          <th>TypeMeuble</th>
           <th>Email</th>
           <th>Actions</th>
         </tr>
       </thead>
       <tbody>
-        @for (vetement of vetements; track vetement.idVetement; let index=$index;let nbr=$count;let
+        @for (Meuble of Meubles; track Meuble.idMeuble; let index=$index;let nbr=$count;let
         last=$last) {
         <tr>
           <td>{{ index + 1 }}</td>
-          <td>{{ vetement.idVetement }}</td>
-          <td>{{ vetement.nomVetement }}</td>
-          <td>{{ vetement.prixVetement }} €</td>
-          <td>{{ vetement.dateCreation | date : 'dd/MM/yyyy' }}</td>
-          <td>{{ vetement.collection.nomCol }}</td>
-          <td>{{ vetement.email }}</td>
+          <td>{{ Meuble.idMeuble }}</td>
+          <td>{{ Meuble.nomMeuble }}</td>
+          <td>{{ Meuble.prixMeuble }} €</td>
+          <td>{{ Meuble.dateCreation | date : 'dd/MM/yyyy' }}</td>
+          <td>{{ Meuble.TypeMeuble.nomTypeMeuble }}</td>
+          <td>{{ Meuble.email }}</td>
           <td class="actions">
-            <button class="btn-delete" (click)="supprimerVetement(vetement)">Supprimer</button>
-            <a class="btn-edit" [routerLink]="['/update-vetement', vetement.idVetement]"
+            <button class="btn-delete" (click)="supprimerMeuble(Meuble)">Supprimer</button>
+            <a class="btn-edit" [routerLink]="['/update-meuble', Meuble.idMeuble]"
               >Modifier</a
             >
           </td>
         </tr>
         @if (last) {
         <tr class="total-row">
-          <td colspan="8">Total : {{ nbr }} vêtements</td>
+          <td colspan="8">Total : {{ nbr }} meubles</td>
         </tr>
         } }
       </tbody>
       } @else {
       <tbody>
         <tr>
-          <td colspan="8" class="no-data">Aucun vêtement trouvé</td>
+          <td colspan="8" class="no-data">Aucun meuble trouvé</td>
         </tr>
       </tbody>
       }
@@ -61,7 +61,7 @@
 <style>
   .simple-theme {
     padding: 20px;
-    background: #fafafa;
+    background: #F0E6DC;
     min-height: 100vh;
   }
 
@@ -73,13 +73,13 @@
     display: block;
     margin-bottom: 8px;
     font-weight: 600;
-    color: #d81b60;
+    color: #8B5A3C;
   }
 
   .form-select {
     width: 100%;
     padding: 10px;
-    border: 2px solid #f8bbd9;
+    border: 2px solid #C19A6B;
     border-radius: 6px;
     background: white;
     font-size: 14px;
@@ -87,7 +87,7 @@
 
   .form-select:focus {
     outline: none;
-    border-color: #ec407a;
+    border-color: #D4A574;
   }
 
   .simple-table {
@@ -99,15 +99,15 @@
   }
 
   .simple-table thead {
-    background: #fce4ec;
+    background: #F5E6D3;
   }
 
   .simple-table th {
     padding: 12px 8px;
     text-align: left;
     font-weight: 600;
-    color: #880e4f;
-    border-bottom: 2px solid #f8bbd9;
+    color: #6B4423;
+    border-bottom: 2px solid #C19A6B;
   }
 
   .simple-table td {
@@ -116,7 +116,7 @@
   }
 
   .simple-table tr:hover {
-    background: #fdf2f8;
+    background: #E8D5C4;
   }
 
   .actions {
@@ -152,9 +152,9 @@
   }
 
   .total-row {
-    background: #fce4ec;
+    background: #F5E6D3;
     font-weight: 600;
-    color: #880e4f;
+    color: #6B4423;
   }
 
   .total-row td {
@@ -165,7 +165,7 @@
   .no-data {
     text-align: center;
     padding: 40px !important;
-    color: #ad1457;
+    color: #8B5A3C;
     font-style: italic;
   }
 

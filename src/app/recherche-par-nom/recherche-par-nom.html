@@ -1,45 +1,45 @@
 <div class="container">
   <form class="form-inline">
     <div class="form-group mx-sm-3 mb-2 mt-2">
-      <label>Nom vetement en tapant</label>
+      <label>Nom Meuble en tapant</label>
       <input
         class="form-control"
         #searchTerm
         (keyup)="onKeyUp(searchTerm.value)"
-        placeholder="Chercher un vêtement..."
+        placeholder="Chercher un meuble..."
       />
     </div>
   </form>
   <div class="card shadow mb-4">
     <div class="card-body">
       <table class="table table-striped">
-        @if (vetements.length != 0) {
+        @if (Meubles.length != 0) {
         <thead>
           <tr>
             <th>index</th>
-            <th>idVetement</th>
-            <th>nomVetement</th>
-            <th>prixVetement</th>
+            <th>idMeuble</th>
+            <th>nomMeuble</th>
+            <th>prixMeuble</th>
             <th>dateCreation</th>
-            <th>collection</th>
+            <th>TypeMeuble</th>
             <th>email</th>
             <th>actions</th>
           </tr>
         </thead>
-        } @for (vetement of vetements; track vetement.idVetement; let index=$index;let
+        } @for (Meuble of Meubles; track Meuble.idMeuble; let index=$index;let
         nbr=$count;let first=$first;let last=$last) {
         <tbody>
           <tr>
             <td>{{ index + 1 }}</td>
-            <td>{{ vetement.idVetement }}</td>
-            <td>{{ vetement.nomVetement }}</td>
-            <td>{{ vetement.prixVetement }}</td>
-            <td>{{ vetement.dateCreation | date : 'dd/MM/yyyy' }}</td>
-            <td>{{ vetement.collection.nomCol }}</td>
-            <td>{{ vetement.email }}</td>
-            <td><a class="btn btn-danger" (click)="supprimerVetement(vetement)">Supprimer</a></td>
+            <td>{{ Meuble.idMeuble }}</td>
+            <td>{{ Meuble.nomMeuble }}</td>
+            <td>{{ Meuble.prixMeuble }}</td>
+            <td>{{ Meuble.dateCreation | date : 'dd/MM/yyyy' }}</td>
+            <td>{{ Meuble.TypeMeuble.nomTypeMeuble }}</td>
+            <td>{{ Meuble.email }}</td>
+            <td><a class="btn btn-danger" (click)="supprimerMeuble(Meuble)">Supprimer</a></td>
             <td>
-              <a class="btn btn-success" [routerLink]="['/update-vetement', vetement.idVetement]"
+              <a class="btn btn-success" [routerLink]="['/update-Meuble', Meuble.idMeuble]"
                 >Modifier</a
               >
             </td>
@@ -48,7 +48,7 @@
         @if (last) {
         <h1></h1>
         } } @empty {
-        <h1>Aucune vetement touvé</h1>
+        <h1>Aucune Meuble touvé</h1>
         }
       </table>
     </div>

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { User } from '../model/User.model';
+import { User } from '../model/user.model';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { JwtHelperService } from '@auth0/angular-jwt';
@@ -15,6 +15,7 @@ export class Auth {
   public loggedUser!: string;
   public isloggedIn: boolean = false;
   public roles!: string[];
+  public regitredUser: User = new User();
   
   // Ajoutez ce BehaviorSubject pour notifier les changements
   private authStatus = new BehaviorSubject<boolean>(false);
@@ -24,6 +25,22 @@ export class Auth {
 
   login(user: User) {
     return this.http.post<User>(this.apiURL + '/login', user, { observe: 'response' });
+  }
+
+  registerUser(user: User) {
+    return this.http.post<User>(this.apiURL + '/users/register', user, { observe: 'response' });
+  }
+
+  validateEmail(code: string) {
+    return this.http.get<User>(this.apiURL + '/users/verifyEmail/' + code);
+  }
+
+  setRegistredUser(user: User) {
+    this.regitredUser = user;
+  }
+
+  getRegistredUser() {
+    return this.regitredUser;
   }
 
   saveToken(jwt: string) {
@@ -43,9 +60,10 @@ export class Auth {
 
   loadToken() {
     this.token = localStorage.getItem('jwt')!;
-    this.decodeJWT();
     if (this.token) {
-      this.authStatus.next(true); // Notifier au chargement
+      this.isloggedIn = true;
+      this.decodeJWT();
+      this.authStatus.next(true);
     }
   }
 
@@ -64,7 +82,7 @@ export class Auth {
     this.isloggedIn = false;
     localStorage.removeItem('jwt');
     this.authStatus.next(false); // Notifier le changement
-    this.router.navigate(['/login']);
+    this.router.navigate(['/app-login']);
   }
 
   isAdmin(): boolean {

@@ -1,4 +1,22 @@
 /* You can add global styles to this file, and also import other style files */
-.container-fluid{
-    background-color: rgb(239, 90, 190);
+
+html, body {
+    background-color: #E8D5C4 !important;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+.container-fluid {
+    background-color: transparent !important;
+}
+
+.bg-light {
+    background: transparent !important;
+}
+
+app-root {
+    display: block;
+    min-height: 100vh;
+    background-color: #E8D5C4;
 }

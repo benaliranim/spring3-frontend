@@ -3,7 +3,7 @@
     max-width: 1200px;
     margin: 30px auto;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: #1c69b6; /* Couleur texte principale */
+    color: #6B4423; /* Couleur texte principale */
 }
 
 /* Formulaire */
@@ -16,20 +16,20 @@ form.form-inline {
 
 .form-group label { 
     font-weight: 700;
-    color: #2c639b; /* Couleur label */
+    color: #8B5A3C; /* Couleur label */
 }
 
 .form-control {
     padding: 10px 14px;
     border-radius: 8px;
-    border: 1px solid #bdc3c7;
+    border: 1px solid #C19A6B;
     transition: all 0.3s ease;
-    background-color: #ebcbcb;
+    background-color: #F5E6D3;
 }
 
 .form-control:focus {
-    border-color: #24f0f0; /* Couleur focus */
-    box-shadow: 0 0 8px rgba(26, 188, 156, 0.3);
+    border-color: #C19A6B; /* Couleur focus */
+    box-shadow: 0 0 8px rgba(193, 154, 107, 0.3);
     outline: none;
 }
 
@@ -38,13 +38,14 @@ form.form-inline {
     border-radius: 14px;
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
     overflow: hidden;
-    background-color: #ffffff;
+    background-color: #F0E6DC;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 15px 25px rgba(160, 130, 109, 0.2);
+    background-color: #D9CCC1;
 }
 
 .card-body {
@@ -66,28 +67,28 @@ th, td {
 }
 
 th:hover {
-    background-color: #30eec5; /* Couleur hover */
+    background-color: #D4A574; /* Couleur hover */
     transition: background-color 0.3s ease;
-    box-shadow:5px 5px 5px 5px #09eebc;
+    box-shadow: 5px 5px 5px 5px rgba(212, 165, 116, 0.3);
     
     font-weight: 600;
     
 }
 
 tr:nth-child(even) {
-    background-color: #85d4e8; /* Couleur ligne paire */
+    background-color: #F5E6D3; /* Couleur ligne paire */
 }
 
 tr:hover {
-    background-color: #30eec5; /* Couleur hover */
+    background-color: #D9CCC1; /* Couleur hover */
     transition: background-color 0.3s ease;
-    box-shadow:5px 5px 5px 5px #09eebc;
+    box-shadow: 5px 5px 5px 5px rgba(212, 165, 116, 0.2);
 }
 
 /* Message vide */
 h1 {
     text-align: center;
-    color: #95a5a6; /* Couleur du message */
+    color: #8B5A3C; /* Couleur du message */
     margin-top: 40px;
     font-size: 1.6rem;
     font-weight: 500;
